@@ -38,603 +38,1646 @@
     }
 
     .page-nav-icon {
-      cursor: pointer;
-      border: none;
+      border: 0;
+      padding: 3px;
       background: transparent;
       color: inherit;
-      font-size: 24px;
+      font: 20px Arial, sans-serif;
+      cursor: pointer;
+      opacity: .65;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .page-nav-icon:hover {
+      opacity: 1;
+      transform: scale(1.12);
     }
 
     .page-nav-icon.active {
-      text-shadow: 0 0 12px #fff;
+      opacity: 1;
+      text-shadow: 0 0 8px currentColor;
     }
 
-    .page-content {
+    /* PAGE ONE */
+
+    .name {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      margin: 30px 0;
+    }
+
+    .letter {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      border: 2px solid #000;
+      background: #8b0000;
+      color: #05090e;
+      font-size: 27px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: box-shadow .3s ease, transform .2s ease;
+    }
+
+    .letter:hover { transform: scale(1.06); }
+
+    .letter.selected {
+      background: #8b0000;
+      color: #05090e;
+      box-shadow: 0 0 12px 4px #000;
+    }
+
+    .message-box {
+      max-width: 550px;
+      margin: 25px auto;
+      padding: 10px 15px;
+      line-height: 1.7;
+      font-size: 17px;
       display: none;
-      padding-top: 45px;
+      opacity: 0;
     }
 
-    .page-content.active { display: block; }
-
-    h1, h2, h3 { color: #05090e; }
-
-    .subtitle {
-      margin-bottom: 25px;
-      line-height: 1.5;
+    .message-box.show {
+      display: block;
+      animation: fadeIn 2s ease forwards;
     }
 
-    .section-card {
-      margin: 18px 0;
-      padding: 20px;
-      border: 1px solid rgba(0,0,0,.25);
-      border-radius: 16px;
-      background: rgba(255,255,255,.12);
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .continue-button,
+    .date-button {
+      display: none;
+      margin: 30px auto;
+      padding: 13px 28px;
+      border: 2px solid #000;
+      border-radius: 8px;
+      background: #000;
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      transition: .3s ease;
+    }
+
+    .continue-button:hover,
+    .date-button:hover {
+      background: #3b291c;
+      transform: scale(1.04);
+    }
+
+    .continue-button.show,
+    .date-button.show {
+      display: block;
+    }
+
+    /* PAGE TWO */
+
+    #pageTwo {
+      display: none;
+      max-width: 850px;
+      min-height: 100vh;
+      padding: 100px 20px 50px;
+      background: #8b0000;
+      color: #05090e;
       text-align: left;
     }
 
-    .section-card h3 {
-      margin-top: 0;
+    .preferences-header {
       text-align: center;
+      margin-bottom: 35px;
     }
 
-    .option-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    .preferences-eyebrow {
+      font: 10px "Courier New", monospace;
+      letter-spacing: .2em;
+      opacity: .7;
+    }
+
+    .preferences-header h2 {
+      font-size: 27px;
+      font-weight: normal;
+      margin: 12px 0;
+    }
+
+    .preferences-header p {
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: .8;
+    }
+
+    .preference-section {
+      padding: 22px 0;
+      border-top: 1px solid rgba(0,0,0,.3);
+    }
+
+    .preference-section h3 {
+      font-size: 16px;
+      margin: 0 0 7px;
+      letter-spacing: .04em;
+    }
+
+    .preference-section > p {
+      font: 11px/1.6 "Courier New", monospace;
+      opacity: .75;
+      margin: 0 0 15px;
+    }
+
+    .choice-grid {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
     }
 
-    .option {
-      display: flex;
+    .choice {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px;
-      border: 1px solid rgba(0,0,0,.25);
-      border-radius: 10px;
-      background: rgba(255,255,255,.16);
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .option input {
-      accent-color: #05090e;
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .choice-button, .next-button, .submit-button {
-      margin: 20px 5px 5px;
-      padding: 13px 25px;
-      border: none;
-      border-radius: 30px;
-      background: #05090e;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .choice-button:disabled,
-    .next-button:disabled,
-    .submit-button:disabled {
-      opacity: .45;
-      cursor: not-allowed;
-    }
-
-    .hidden { display: none !important; }
-
-    .letter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      max-width: 430px;
-      margin: 25px auto;
-    }
-
-    .letter-card {
-      min-height: 90px;
-      border: 1px solid rgba(0,0,0,.35);
-      border-radius: 15px;
-      background: rgba(255,255,255,.15);
+      padding: 10px 13px;
+      border: 1px solid rgba(0,0,0,.55);
+      background: transparent;
       color: #05090e;
-      font-size: 27px;
+      font: 11px "Courier New", monospace;
       cursor: pointer;
+      transition: .2s ease;
     }
 
-    .letter-card.selected {
-      background: #05090e;
-      color: white;
-      box-shadow: 0 0 15px rgba(255,255,255,.7);
+    .choice:has(input:checked) {
+      background: #000;
+      color: #fff;
+      border-color: #000;
     }
 
-    .letter-card small {
-      display: block;
-      margin-top: 5px;
-      font-size: 11px;
+    .choice input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      margin: 0;
+      border: 1px solid #000;
+      border-radius: 2px;
+      background: #000;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
     }
 
-    .note {
-      font-size: 14px;
-      line-height: 1.5;
+    .choice input[type="radio"] { border-radius: 50%; }
+
+    .choice input:checked::after {
+      content: "✓";
+      color: #fff;
+      font: bold 11px Arial, sans-serif;
     }
 
-    .status-message {
-      min-height: 22px;
+    .flower-question { margin-top: 15px; }
+
+    .flower-question input[type="text"],
+    .other-input {
+      width: 100%;
+      max-width: 350px;
+      padding: 11px;
+      margin-top: 12px;
+      border: 1px solid rgba(0,0,0,.5);
+      background: transparent;
+      color: #05090e;
+      font: 12px "Courier New", monospace;
+      outline: none;
+    }
+
+    .flower-question input::placeholder,
+    .other-input::placeholder {
+      color: rgba(0,0,0,.6);
+    }
+
+    .selection-reminder {
+      margin: 0 0 22px;
+      padding: 12px 15px;
+      border: 1px solid rgba(0,0,0,.4);
+      color: #05090e;
+      font: 11px/1.6 "Courier New", monospace;
+      text-align: center;
+    }
+
+    .preference-actions { text-align: center; }
+
+    .preference-error {
+      display: none;
+      text-align: center;
+      font: 11px "Courier New", monospace;
+      margin-top: 15px;
+    }
+
+    /* PAGE THREE */
+
+    #pageThree {
+      display: none;
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: #8b0000;
+      color: #05090e;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .atmosphere-main {
+      width: min(100% - 48px, 950px);
+      margin: 0 auto;
+      padding: 108px 0 60px;
+    }
+
+    .atmosphere-heading { margin-bottom: 36px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: rgba(0,0,0,.66);
+      font: 9px/1.4 "Courier New", monospace;
+      letter-spacing: .19em;
+    }
+
+    .atmosphere-heading h2 {
+      margin: 0;
+      color: #05090e;
+      font: 500 22px/1.4 Arial, sans-serif;
+      letter-spacing: -.035em;
+    }
+
+    .atmosphere-intro {
+      margin: 8px 0 0;
+      color: rgba(0,0,0,.7);
+      font: 12px/1.6 "Courier New", monospace;
+    }
+
+    .atmosphere-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px;
+    }
+
+    .atmosphere-card { min-width: 0; }
+
+    .image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4.15;
+      overflow: hidden;
+      background: rgba(0,0,0,.18);
+      margin-bottom: 13px;
+    }
+
+    .image-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .atmosphere-card:hover .image-wrap img {
+      transform: scale(1.035);
+    }
+
+    .image-tag {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 5px 9px;
+      color: #fff;
+      background: rgba(0,0,0,.68);
+      border: 1px solid rgba(255,255,255,.18);
+      white-space: nowrap;
+      font: 8px "Courier New", monospace;
+      letter-spacing: .1em;
+    }
+
+    .atmosphere-card h3 {
+      margin: 0 0 5px;
+      color: #05090e;
+      font: bold 10px/1.3 Georgia, serif;
+    }
+
+    .card-description {
+      min-height: 15px;
+      margin: 0 0 10px;
+      color: rgba(0,0,0,.7);
+      font: 9px/1.45 "Courier New", monospace;
+    }
+
+    .card-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .atmosphere-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      color: #05090e;
+      cursor: pointer;
+      font: 9px/1.4 "Courier New", monospace;
+      letter-spacing: .035em;
+    }
+
+    .atmosphere-option input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      margin: 0;
+      border: 1px solid #000;
+      background: #000;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .atmosphere-option input:checked::after {
+      content: "✓";
+      color: #fff;
+      font: bold 10px Arial, sans-serif;
+    }
+
+    .atmosphere-option:has(input:checked) span {
+      color: #05090e;
       font-weight: bold;
     }
 
-    textarea {
+    .drink-subcategory {
+      margin: 17px 0 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(0,0,0,.35);
+      font: bold 9px "Courier New", monospace;
+      letter-spacing: .12em;
+    }
+
+    .activity-section {
+      grid-column: 1 / -1;
+      margin-top: 12px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(0,0,0,.3);
+    }
+
+    .activity-section h3 {
+      margin: 0 0 7px;
+      font: bold 12px Georgia, serif;
+      letter-spacing: .06em;
+    }
+
+    .activity-section > p {
+      margin: 0 0 17px;
+      color: rgba(0,0,0,.7);
+      font: 10px/1.6 "Courier New", monospace;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .activity-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 145px;
+      padding: 15px;
+      border: 1px solid rgba(0,0,0,.55);
+      background: rgba(255,255,255,.07);
+      color: #05090e;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.15);
+    }
+
+    .activity-card:has(input:checked) {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .activity-card input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      margin: 0 0 16px;
+      border: 1px solid #000;
+      background: #000;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .activity-card input:checked::after {
+      content: "✓";
+      color: #fff;
+      font: bold 11px Arial, sans-serif;
+    }
+
+    .activity-card:has(input:checked) input {
+      border-color: #fff;
+    }
+
+    .activity-card strong {
+      display: block;
+      font: bold 11px/1.4 Georgia, serif;
+    }
+
+    .activity-card small {
+      display: block;
+      margin-top: 6px;
+      font: 9px/1.5 "Courier New", monospace;
+      opacity: .8;
+    }
+
+    .quiz-error {
+      display: none;
+      margin: 24px 0 0;
+      color: #111;
+      font: 11px "Courier New", monospace;
+    }
+
+    .atmosphere-continue {
+      display: inline-block;
+      margin: 25px 0 0;
+      padding: 12px 21px;
+      border: 1px solid #05090e;
+      border-radius: 0;
+      background: #05090e;
+      color: #fff;
+      font: 10px "Courier New", monospace;
+      letter-spacing: .12em;
+      cursor: pointer;
+    }
+
+    /* PAGE FOUR */
+
+    #pageFour {
+      display: none;
       width: 100%;
-      min-height: 90px;
-      padding: 12px;
-      border: 1px solid rgba(0,0,0,.3);
-      border-radius: 10px;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: #8b0000;
+      color: #05090e;
+      text-align: left;
       font-family: Georgia, serif;
-      resize: vertical;
+    }
+
+    .fourth-main {
+      width: min(100% - 48px, 900px);
+      margin: 0 auto;
+      padding: 108px 0 70px;
+    }
+
+    .fourth-section {
+      margin: 0 0 45px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: rgba(0,0,0,.65);
+      font: 9px "Courier New", monospace;
+      letter-spacing: .2em;
+    }
+
+    .fourth-section h3 {
+      margin: 0 0 9px;
+      font: normal 22px Georgia, serif;
+    }
+
+    .section-intro {
+      max-width: 620px;
+      margin: 0 0 20px;
+      color: rgba(0,0,0,.72);
+      font: 11px/1.8 "Courier New", monospace;
+    }
+
+    .unique-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .unique-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      min-height: 115px;
+      padding: 18px;
+      border: 1px solid rgba(0,0,0,.45);
+      background: rgba(255,255,255,.07);
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .unique-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.14);
+    }
+
+    .unique-card:has(input:checked) {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .unique-card input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      margin: 0;
+      border: 1px solid #000;
+      background: #000;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .unique-card:has(input:checked) input {
+      border-color: #fff;
+    }
+
+    .unique-card input:checked::after {
+      content: "✓";
+      color: #fff;
+      font: bold 11px Arial, sans-serif;
+    }
+
+    .unique-card strong {
+      display: block;
+      font: normal 14px/1.4 Georgia, serif;
+    }
+
+    .unique-card small {
+      display: block;
+      margin-top: 6px;
+      color: rgba(0,0,0,.7);
+      font: 10px/1.6 "Courier New", monospace;
+    }
+
+    .unique-card:has(input:checked) small {
+      color: rgba(255,255,255,.75);
+    }
+
+    .fourth-note {
+      margin-top: 40px;
+      padding: 25px 0;
+      border-top: 1px solid rgba(0,0,0,.3);
+    }
+
+    .fourth-note h3 {
+      margin: 0 0 8px;
+      font: normal 19px Georgia, serif;
+    }
+
+    .fourth-note p {
+      color: rgba(0,0,0,.7);
+      font: 11px/1.7 "Courier New", monospace;
+    }
+
+    .fourth-note input {
+      width: 100%;
+      max-width: 550px;
+      padding: 13px;
+      border: 1px solid rgba(0,0,0,.5);
+      background: transparent;
+      color: #05090e;
+      font: 11px "Courier New", monospace;
+      outline: none;
+    }
+
+    .fourth-note input::placeholder {
+      color: rgba(0,0,0,.55);
+    }
+
+    .faith-save {
+      margin-top: 22px;
+      padding: 13px 23px;
+      border: 1px solid #000;
+      background: #000;
+      color: #fff;
+      font: 10px "Courier New", monospace;
+      letter-spacing: .1em;
+      cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+      .atmosphere-main,
+      .fourth-main { padding-top: 100px; }
+
+      .atmosphere-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .image-wrap { aspect-ratio: 4 / 3; }
+
+      .atmosphere-card h3 { font-size: 12px; }
+
+      .card-description,
+      .atmosphere-option { font-size: 11px; }
+
+      .activity-section { grid-column: 1; }
+
+      .activity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 480px) {
-      body { padding: 20px 10px; }
-      .global-nav { padding: 12px 15px; }
-      .page-content { padding-top: 40px; }
-      .letter-grid { grid-template-columns: repeat(3, 1fr); }
+      .letter {
+        width: 58px;
+        height: 58px;
+      }
+
+      .global-nav {
+        padding: 18px 20px;
+        gap: 15px;
+      }
+
+      .preferences-header h2 { font-size: 23px; }
+
+      .unique-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <nav class="global-nav" aria-label="Page navigation">
-    <button class="page-nav-icon active" id="nav1" onclick="showPage(1)" aria-label="Page 1">♡</button>
-    <button class="page-nav-icon" id="nav2" onclick="showPage(2)" aria-label="Page 2">✿</button>
-    <button class="page-nav-icon" id="nav3" onclick="showPage(3)" aria-label="Page 3">♫</button>
-    <button class="page-nav-icon" id="nav4" onclick="showPage(4)" aria-label="Page 4">🤎</button>
+    <button type="button" class="page-nav-icon active"
+      id="navPageOne" title="Page one"
+      onclick="showPage(1)">◷</button>
+
+    <button type="button" class="page-nav-icon"
+      id="navPageTwo" title="Page two"
+      onclick="showPage(2)">✧</button>
+
+    <button type="button" class="page-nav-icon"
+      id="navPageThree" title="Page three"
+      onclick="showPage(3)">♡</button>
+
+    <button type="button" class="page-nav-icon"
+      id="navPageFour" title="Page four"
+      onclick="showPage(4)">✝</button>
   </nav>
 
-  <main class="page">
 
-    <!-- PAGE 1 -->
-    <section class="page-content active" id="pageOne">
-      <h1>For Justice 🤎</h1>
-      <p class="subtitle">Before we get into anything, there's something I want you to know.</p>
-      <h2>J.U.S.T.I.C.E.</h2>
-      <p>Tap each letter to reveal it. Select all seven to continue.</p>
+  <!-- PAGE ONE -->
 
-      <div class="letter-grid" id="letterGrid">
-        <button class="letter-card" type="button" data-letter="J" onclick="toggleLetter(this)">J<small>Just</small></button>
-        <button class="letter-card" type="button" data-letter="U" onclick="toggleLetter(this)">U<small>Understanding</small></button>
-        <button class="letter-card" type="button" data-letter="S" onclick="toggleLetter(this)">S<small>Special</small></button>
-        <button class="letter-card" type="button" data-letter="T" onclick="toggleLetter(this)">T<small>Thoughtful</small></button>
-        <button class="letter-card" type="button" data-letter="I" onclick="toggleLetter(this)">I<small>Inspiring</small></button>
-        <button class="letter-card" type="button" data-letter="C" onclick="toggleLetter(this)">C<small>Compassionate</small></button>
-        <button class="letter-card" type="button" data-letter="E" onclick="toggleLetter(this)">E<small>Extraordinary</small></button>
+  <div class="page" id="pageOne">
+
+    <div class="name">
+      <button class="letter" data-letter="J">J</button>
+      <button class="letter" data-letter="U">U</button>
+      <button class="letter" data-letter="S">S</button>
+      <button class="letter" data-letter="T">T</button>
+      <button class="letter" data-letter="I">I</button>
+      <button class="letter" data-letter="C">C</button>
+      <button class="letter" data-letter="E">E</button>
+    </div>
+
+    <div class="message-box" id="messageBox"></div>
+
+    <button class="continue-button" id="continueButton"
+      onclick="showPage(2)">
+      Next →
+    </button>
+
+  </div>
+
+
+  <!-- PAGE TWO -->
+
+  <div class="page" id="pageTwo">
+
+    <div class="preferences-header">
+      <p class="preferences-eyebrow">[ THE BEGINNING OF OUR DAY / NIGHT ]</p>
+      <h2>To start the day / night off… 🤎</h2>
+      <p>
+        Before we get to anything else, I want to start by doing something
+        you would actually enjoy. Tell me a little about what you like
+        so we can make the day or night something worth looking forward to.
+      </p>
+    </div>
+
+    <p class="selection-reminder">PLEASE SELECT AT LEAST ONE OPTION IN EACH SECTION — EVEN IF WE DON'T AGREE ON EVERYTHING — TO MOVE FORWARD.</p>
+
+    <form id="preferencesForm">
+
+      <section class="preference-section">
+        <h3>01 — What games do you like?</h3>
+        <p>Pick anything you would have fun playing.</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="games" value="Arcade games">Arcade games</label>
+          <label class="choice"><input type="checkbox" name="games" value="Bowling">Bowling</label>
+          <label class="choice"><input type="checkbox" name="games" value="Racing games">Racing games</label>
+          <label class="choice"><input type="checkbox" name="games" value="Basketball games">Basketball</label>
+          <label class="choice"><input type="checkbox" name="games" value="Skee-Ball">Skee-Ball</label>
+          <label class="choice"><input type="checkbox" name="games" value="Pool">Pool</label>
+          <label class="choice"><input type="checkbox" name="games" value="Mini golf">Mini golf</label>
+          <label class="choice"><input type="checkbox" name="games" value="Not really into games">Not really into games</label>
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>02 — Where would you want to go?</h3>
+        <p>Which of these sounds like a good time?</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="outing" value="Dave & Buster's">Dave &amp; Buster's</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Main Event">Main Event</label>
+          <label class="choice"><input type="checkbox" name="outing" value="The movies">The movies</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Dinner">Dinner</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Something outdoors">Something outdoors</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Surprise me">Surprise me</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Comedy show">Comedy show</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Concert">Concert</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Lounge">Lounge</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Shopping">Shopping</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Festival">Festival</label>
+        </div>
+
+        <input class="other-input" type="text" name="otherOuting"
+          placeholder="Somewhere else you'd like to go?">
+      </section>
+
+      <section class="preference-section">
+        <h3>03 — What kind of movies do you like?</h3>
+        <p>Just in case we decide on a movie night.</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="movies" value="Romance">Romance</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Comedy">Comedy</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Horror">Horror</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Action">Action</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Thriller">Thriller</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Drama">Drama</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Anything">A little bit of everything</label>
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>04 — Do you like flowers?</h3>
+        <p>Be honest. I want to know what makes you smile. 🌷</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="flowers" value="Yes, I love flowers">Yes, I love flowers</label>
+          <label class="choice"><input type="radio" name="flowers" value="I like them sometimes">Sometimes</label>
+          <label class="choice"><input type="radio" name="flowers" value="Not really">Not really</label>
+        </div>
+
+        <div class="flower-question">
+          <p>Do you have a favorite flower or color?</p>
+          <input type="text" name="favoriteFlower"
+            placeholder="Tell me your favorite...">
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>05 — What's your kind of date?</h3>
+        <p>What kind of energy are you feeling?</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="vibe" value="Fun and adventurous">Fun &amp; adventurous</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="Chill and relaxed">Chill &amp; relaxed</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="Romantic">Romantic</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="A little bit of everything">A little bit of everything</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="Dressed up and fancy">Dressed up &amp; fancy</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="Casual and comfortable">Casual &amp; comfortable</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="Spontaneous">Spontaneous</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="Adventurous">Adventurous</label>
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>06 — What would you have fun doing?</h3>
+        <p>Pick any activities that sound like your kind of date.</p>
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="dateActivity" value="Bowling">Bowling</label>
+          <label class="choice"><input type="checkbox" name="dateActivity" value="Roller skating">Roller skating</label>
+          <label class="choice"><input type="checkbox" name="dateActivity" value="Ice skating">Ice skating</label>
+          <label class="choice"><input type="checkbox" name="dateActivity" value="Mini golf">Mini golf</label>
+          <label class="choice"><input type="checkbox" name="dateActivity" value="Arcade">Arcade</label>
+          <label class="choice"><input type="checkbox" name="dateActivity" value="Topgolf">Topgolf</label>
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>07 — What kind of food are you in the mood for?</h3>
+        <p>So I know what kind of place to look for.</p>
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="food" value="Seafood">Seafood</label>
+          <label class="choice"><input type="checkbox" name="food" value="Italian">Italian</label>
+          <label class="choice"><input type="checkbox" name="food" value="Mexican">Mexican</label>
+          <label class="choice"><input type="checkbox" name="food" value="Soul food">Soul food</label>
+          <label class="choice"><input type="checkbox" name="food" value="Sushi">Sushi</label>
+          <label class="choice"><input type="checkbox" name="food" value="Brunch">Brunch</label>
+          <label class="choice"><input type="checkbox" name="food" value="Desserts">Desserts</label>
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>08 — What little things make you feel special?</h3>
+        <p>It's the thoughtful details that can make a date memorable.</p>
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="romanticTouch" value="Flowers">Flowers</label>
+          <label class="choice"><input type="checkbox" name="romanticTouch" value="Handwritten note">Handwritten note</label>
+          <label class="choice"><input type="checkbox" name="romanticTouch" value="Surprise gift">Surprise gift</label>
+        </div>
+      </section>
+
+      <div class="preference-actions">
+        <p class="preference-error" id="preferenceError">
+          Please choose at least one option so I can get an idea of what you like.
+        </p>
+
+        <button type="button" class="continue-button"
+          id="preferencesNext" onclick="savePreferences()">
+          Next →
+        </button>
       </div>
 
-      <p class="note">Take your time. I want you to read each one.</p>
-      <button class="next-button hidden" id="pageOneNext" onclick="showPage(2)">Next 🤎</button>
-    </section>
+    </form>
+  </div>
 
-    <!-- PAGE 2 -->
-    <section class="page-content" id="pageTwo">
-      <h1>Let's Plan Something 🤎</h1>
-      <p class="subtitle">I want to know what you enjoy, so we can plan a date that feels like you.</p>
 
-      <div class="section-card">
-        <h3>What kind of date would you enjoy?</h3>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="dateType" value="Romantic dinner"> Romantic dinner</label>
-          <label class="option"><input type="checkbox" name="dateType" value="Casual and relaxed"> Casual and relaxed</label>
-          <label class="option"><input type="checkbox" name="dateType" value="Something adventurous"> Something adventurous</label>
-          <label class="option"><input type="checkbox" name="dateType" value="Something spontaneous"> Something spontaneous</label>
-          <label class="option"><input type="checkbox" name="dateType" value="Dressed up date night"> Dressed up date night</label>
-          <label class="option"><input type="checkbox" name="dateType" value="A chill night out"> A chill night out</label>
-          <label class="option"><input type="checkbox" name="dateType" value="Surprise date"> Surprise date</label>
-          <label class="option"><input type="checkbox" name="dateType" value="Daytime date"> Daytime date</label>
-        </div>
+  <!-- PAGE THREE -->
+
+  <div class="page" id="pageThree">
+
+    <main class="atmosphere-main">
+
+      <div class="atmosphere-heading">
+        <p class="eyebrow">[ THE NIGHT DOESN'T HAVE TO END ]</p>
+        <h2>If you're willing to keep the night going… 🤎</h2>
+        <p class="atmosphere-intro">
+          We can slow things down, have some fun, and enjoy a little more time together.
+          Here's what I had in mind.
+        </p>
       </div>
 
-      <div class="section-card">
-        <h3>What activities sound fun?</h3>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="dateActivity" value="Bowling"> Bowling</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Roller skating"> Roller skating</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Ice skating"> Ice skating</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Mini golf"> Mini golf</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Arcade"> Arcade</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Topgolf"> Topgolf</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Dave and Busters"> Dave &amp; Buster's</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Main Event"> Main Event</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Movies"> Movies</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Comedy show"> Comedy show</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Concert"> Concert</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Lounge"> Lounge</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Shopping"> Shopping</label>
-          <label class="option"><input type="checkbox" name="dateActivity" value="Festival"> Festival</label>
+      <p class="selection-reminder">PLEASE SELECT AT LEAST 3 OPTIONS IN EACH CATEGORY, EXCEPT RESERVATION.</p>
+
+      <form id="quizForm" class="atmosphere-grid">
+
+        <!-- DRINKS -->
+
+        <section class="atmosphere-card">
+          <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=85&w=1000" alt="Cocktails">
+            <span class="image-tag">[ DRINK SELECTION ]</span>
+          </div>
+
+          <h3>CURATED POURS</h3>
+          <p class="card-description">Choose the drinks you'd enjoy or be open to trying.</p>
+
+          <div class="drink-subcategory">01 — WINE & ROSÉ</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Moscato"><span>[ MOSCATO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Barefoot Moscato"><span>[ BAREFOOT MOSCATO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Stella Rosa"><span>[ STELLA ROSA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Rosé"><span>[ ROSÉ ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Sweet Red Wine"><span>[ SWEET RED WINE ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Sangria"><span>[ SANGRIA ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">02 — CHAMPAGNE & SPARKLING</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Prosecco"><span>[ PROSECCO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Champagne"><span>[ CHAMPAGNE ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Peach Bellini"><span>[ PEACH BELLINI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Mimosa"><span>[ MIMOSA ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">03 — TEQUILA COCKTAILS</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Strawberry Margarita"><span>[ STRAWBERRY MARGARITA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Peach Margarita"><span>[ PEACH MARGARITA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Classic Margarita"><span>[ CLASSIC MARGARITA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Don Julio"><span>[ DON JULIO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Casamigos"><span>[ CASAMIGOS ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="1800 Tequila"><span>[ 1800 TEQUILA ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">04 — VODKA COCKTAILS & SPIRITS</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Lemon Drop Martini"><span>[ LEMON DROP MARTINI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Espresso Martini"><span>[ ESPRESSO MARTINI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Cosmopolitan"><span>[ COSMOPOLITAN ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Sex on the Beach"><span>[ SEX ON THE BEACH ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Ciroc"><span>[ CIROC ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Pink Whitney"><span>[ PINK WHITNEY ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">05 — WHISKEY & COGNAC</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Crown Royal"><span>[ CROWN ROYAL ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Hennessy"><span>[ HENNESSY ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="DUSSE"><span>[ D'USSÉ ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Amaretto Sour"><span>[ AMARETTO SOUR ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">06 — RUM & CREAM LIQUEURS</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Malibu"><span>[ MALIBU ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Baileys"><span>[ BAILEYS ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Pina Colada"><span>[ PIÑA COLADA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Strawberry Daiquiri"><span>[ STRAWBERRY DAIQUIRI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Mojito"><span>[ MOJITO ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">07 — OTHER COCKTAILS</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Long Island Iced Tea"><span>[ LONG ISLAND ICED TEA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Strawberry Hennessy"><span>[ STRAWBERRY HENNESSY ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Any drink you want to try"><span>[ SOMETHING NEW ]</span></label>
+          </div>
+        </section>
+
+        <!-- MUSIC -->
+
+        <section class="atmosphere-card">
+          <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=85&w=1000" alt="Music instruments">
+            <span class="image-tag">[ SOUNDTRACK ]</span>
+          </div>
+
+          <h3>FEELINGS ON SILENT</h3>
+          <p class="card-description">A custom playlist blending late-night soul and R&amp;B:</p>
+
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Leon Thomas"><span>[ LEON THOMAS ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Wale"><span>[ WALE ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Brent Faiyaz"><span>[ BRENT FAIYAZ ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="SZA"><span>[ SZA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Summer Walker"><span>[ SUMMER WALKER ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Mariah the Scientist"><span>[ MARIAH THE SCIENTIST ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Ari Lennox"><span>[ ARI LENNOX ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Jhené Aiko"><span>[ JHENÉ AIKO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="H.E.R."><span>[ H.E.R. ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Coco Jones"><span>[ COCO JONES ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Kehlani"><span>[ KEHLANI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Muni Long"><span>[ MUNI LONG ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Giveon"><span>[ GIVEON ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Daniel Caesar"><span>[ DANIEL CAESAR ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Bryson Tiller"><span>[ BRYSON TILLER ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="PARTYNEXTDOOR"><span>[ PARTYNEXTDOOR ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Lucky Daye"><span>[ LUCKY DAYE ]</span></label>
+          </div>
+        </section>
+
+        <!-- RESERVATION -->
+
+        <section class="atmosphere-card">
+          <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&q=85&w=1000" alt="Warm restaurant lighting">
+            <span class="image-tag">[ ENVIRONMENT ]</span>
+          </div>
+
+          <h3>THE RESERVATION</h3>
+          <p class="card-description">Select your preference:</p>
+
+          <div class="card-options">
+            <label class="atmosphere-option">
+              <input type="checkbox" name="environment"
+                value="My house after, if you feel comfortable">
+              <span>[ MY HOUSE AFTER, IF YOU FEEL COMFORTABLE ]</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- ACTIVITIES -->
+
+        <section class="activity-section">
+          <h3>A LITTLE SOMETHING EXTRA</h3>
+          <p>
+            If we decide to keep hanging out, what would you be down to do together?
+          </p>
+
+          <div class="activity-grid">
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="UNO">
+              <div><strong>UNO</strong><small>A little friendly competition. No hard feelings… maybe.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Spades">
+              <div><strong>SPADES</strong><small>Team up and see who really knows how to play.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Phase 10">
+              <div><strong>PHASE 10</strong><small>A little strategy and a little competition.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Playing cards">
+              <div><strong>PLAYING CARDS</strong><small>Whatever card game comes to mind.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Puzzles">
+              <div><strong>PUZZLES</strong><small>Put something together and enjoy each other's company.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Question card game">
+              <div><strong>QUESTION CARDS</strong><small>Fun questions, deep questions, and getting to know each other.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Make a song together">
+              <div><strong>MAKE A SONG</strong><small>Create something together, even if we can't sing.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Jenga">
+              <div><strong>JENGA</strong><small>See who can keep the tower standing the longest.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Connect Four">
+              <div><strong>CONNECT FOUR</strong><small>A quick little strategy challenge.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Dominoes">
+              <div><strong>DOMINOES</strong><small>Play a few rounds and see who has the better strategy.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Monopoly">
+              <div><strong>MONOPOLY</strong><small>Buy up the board and try not to hold a grudge.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="UNO Flip">
+              <div><strong>UNO FLIP</strong><small>A twist on UNO that can change the whole game.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Chess">
+              <div><strong>CHESS</strong><small>A calm game that still gets competitive.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Trivia">
+              <div><strong>TRIVIA</strong><small>Test what we know and learn something new.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Truth or Dare">
+              <div><strong>TRUTH OR DARE</strong><small>Keep it fun, playful, and comfortable.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Would You Rather">
+              <div><strong>WOULD YOU RATHER</strong><small>Funny choices, tough choices, and unexpected answers.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="21 Questions">
+              <div><strong>21 QUESTIONS</strong><small>Ask things that help us learn more about each other.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="How Well Do You Know Me">
+              <div><strong>HOW WELL DO YOU KNOW ME?</strong><small>Find out how much we've picked up about each other.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Late-night drive">
+              <div><strong>LATE-NIGHT DRIVE</strong><small>Ride around, play our favorite R&amp;B, and enjoy the night.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Stargazing">
+              <div><strong>STARGAZING</strong><small>Find a quiet spot, look up, and enjoy the peaceful moment.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Paint together">
+              <div><strong>PAINT TOGETHER</strong><small>Put on some music and create something side by side.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="DIY spa night">
+              <div><strong>DIY SPA NIGHT</strong><small>Face masks, relaxing music, and a chance to unwind.</small></div>
+            </label>
+
+          </div>
+        </section>
+
+      </form>
+
+      <p class="quiz-error" id="quizError">
+        Please select at least 3 options in Drinks, Music, and Activities to continue. Reservation is optional.
+      </p>
+
+      <button type="button" class="atmosphere-continue" id="pageThreeNext"
+        style="display:none" onclick="finishQuiz()">
+        [ NEXT ] →
+      </button>
+
+    </main>
+  </div>
+
+
+  <!-- PAGE FOUR -->
+
+  <div class="page" id="pageFour">
+
+    <main class="fourth-main">
+
+      <section class="fourth-section">
+        <p class="selection-reminder">PLEASE SELECT EVERY OPTION ON THIS PAGE — EVEN IF WE DON'T DO ALL OF THEM — BEFORE YOU SUBMIT.</p>
+        <p class="section-kicker">[ BEFORE YOU LEAVE ]</p>
+        <h3>Some things we can try to experience together before you leave.</h3>
+        <p class="section-intro">
+          I'd like us to make the most of our time together, try new things,
+          and create memories we can look back on. Pick anything that sounds
+          like something you'd enjoy doing with me.
+        </p>
+
+        <div class="unique-grid">
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Bible study">
+            <div>
+              <strong>BIBLE STUDY</strong>
+              <small>Spend time understanding God's word, sharing our thoughts, and growing in faith together.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Two-person book club">
+            <div>
+              <strong>TWO-PERSON BOOK CLUB</strong>
+              <small>Choose a book, read it together at our own pace, and talk about what we learn along the way.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Cook a new recipe">
+            <div>
+              <strong>COOK A NEW RECIPE</strong>
+              <small>Pick something neither of us has made and figure it out together.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Paint and sip at home">
+            <div>
+              <strong>PAINT NIGHT AT HOME</strong>
+              <small>Put on some music, grab canvases, and see what we create.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Build a couples playlist">
+            <div>
+              <strong>MAKE OUR OWN PLAYLIST</strong>
+              <small>Choose songs that remind us of each other or moments we share.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Sunrise or sunset date">
+            <div>
+              <strong>SUNRISE OR SUNSET DATE</strong>
+              <small>Find a beautiful spot, bring something to eat, and enjoy the view.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Try a pottery class">
+            <div>
+              <strong>TRY A POTTERY CLASS</strong>
+              <small>Make something with our hands and laugh at how it turns out.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Thrift store challenge">
+            <div>
+              <strong>THRIFT STORE CHALLENGE</strong>
+              <small>Give each other a small budget and find something fun.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Plan a dream vacation">
+            <div>
+              <strong>PLAN A DREAM TRIP</strong>
+              <small>Choose a place we'd love to visit and plan our imaginary getaway.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Try a dance class">
+            <div>
+              <strong>TAKE A DANCE CLASS</strong>
+              <small>Learn a new dance together, even if we have two left feet.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Volunteer together">
+            <div>
+              <strong>GIVE BACK TOGETHER</strong>
+              <small>Volunteer somewhere and spend time doing something meaningful.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Visit a museum">
+            <div>
+              <strong>VISIT A MUSEUM</strong>
+              <small>Explore something new and share what catches our attention.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Have a no-phone date">
+            <div>
+              <strong>NO-PHONE DATE</strong>
+              <small>Put our phones away and give each other our full attention.</small>
+            </div>
+          </label>
+
         </div>
-      </div>
+      </section>
 
-      <div class="section-card">
-        <h3>What kind of food would you be interested in?</h3>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="food" value="Seafood"> Seafood</label>
-          <label class="option"><input type="checkbox" name="food" value="Italian"> Italian</label>
-          <label class="option"><input type="checkbox" name="food" value="Mexican"> Mexican</label>
-          <label class="option"><input type="checkbox" name="food" value="Soul food"> Soul food</label>
-          <label class="option"><input type="checkbox" name="food" value="Sushi"> Sushi</label>
-          <label class="option"><input type="checkbox" name="food" value="Brunch"> Brunch</label>
-          <label class="option"><input type="checkbox" name="food" value="Desserts"> Desserts</label>
-          <label class="option"><input type="checkbox" name="food" value="Steakhouse"> Steakhouse</label>
-          <label class="option"><input type="checkbox" name="food" value="Burgers and fries"> Burgers and fries</label>
-          <label class="option"><input type="checkbox" name="food" value="Chicken"> Chicken</label>
-        </div>
-      </div>
+      <section class="fourth-note">
+        <h3>And what would you want to do?</h3>
+        <p>
+          I don't want this to only be about my ideas. Tell me something
+          you've always wanted to try or something you'd like us to do.
+        </p>
+        <input
+          type="text"
+          id="otherTogether"
+          placeholder="Your idea goes here..."
+        >
+      </section>
 
-      <div class="section-card">
-        <h3>Little things that would make the date special</h3>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="romantic" value="Flowers"> Flowers</label>
-          <label class="option"><input type="checkbox" name="romantic" value="Handwritten note"> Handwritten note</label>
-          <label class="option"><input type="checkbox" name="romantic" value="Surprise gift"> Surprise gift</label>
-          <label class="option"><input type="checkbox" name="romantic" value="A thoughtful playlist"> A thoughtful playlist</label>
-          <label class="option"><input type="checkbox" name="romantic" value="Dessert surprise"> Dessert surprise</label>
-          <label class="option"><input type="checkbox" name="romantic" value="Pictures together"> Pictures together</label>
-        </div>
-      </div>
+      <button class="faith-save" type="button" id="finalSubmit"
+        onclick="submitAllAnswers()" disabled style="display:none">
+        SUBMIT →
+      </button>
 
-      <div class="section-card">
-        <h3>What kind of atmosphere do you like?</h3>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="vibe" value="Romantic"> Romantic</label>
-          <label class="option"><input type="checkbox" name="vibe" value="Casual"> Casual</label>
-          <label class="option"><input type="checkbox" name="vibe" value="Spontaneous"> Spontaneous</label>
-          <label class="option"><input type="checkbox" name="vibe" value="Adventurous"> Adventurous</label>
-          <label class="option"><input type="checkbox" name="vibe" value="Fun and playful"> Fun and playful</label>
-          <label class="option"><input type="checkbox" name="vibe" value="Quiet and intimate"> Quiet and intimate</label>
-          <label class="option"><input type="checkbox" name="vibe" value="Lively"> Lively</label>
-          <label class="option"><input type="checkbox" name="vibe" value="Outdoors"> Outdoors</label>
-        </div>
-      </div>
+      <p id="submitStatus" role="status"
+        style="font:11px/1.6 'Courier New',monospace;margin-top:14px;"></p>
 
-      <div class="section-card">
-        <h3>Anything else you would enjoy?</h3>
-        <textarea id="pageTwoNotes" placeholder="Tell me about anything else you would like to do..."></textarea>
-      </div>
+    </main>
+  </div>
 
-      <p class="note">Choose at least one option in each section so I can get a feel for what you like.</p>
-      <p class="status-message" id="pageTwoStatus"></p>
-      <button class="next-button hidden" id="pageTwoNext" onclick="savePageTwoAndContinue()">Next 🤎</button>
-    </section>
-
-    <!-- PAGE 3 -->
-    <section class="page-content" id="pageThree">
-      <h1>If you're willing to keep the night going… 🤎</h1>
-      <p class="subtitle">The night doesn't have to end here. Let's see what you might enjoy.</p>
-
-      <div class="section-card">
-        <h3>Drinks 🍷</h3>
-        <p class="note">Pick at least three drinks you would be open to trying.</p>
-
-        <h4>Wine &amp; Rosé</h4>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="drink" value="Moscato"> Moscato</label>
-          <label class="option"><input type="checkbox" name="drink" value="Barefoot Moscato"> Barefoot Moscato</label>
-          <label class="option"><input type="checkbox" name="drink" value="Stella Rosa"> Stella Rosa</label>
-          <label class="option"><input type="checkbox" name="drink" value="Rosé"> Rosé</label>
-          <label class="option"><input type="checkbox" name="drink" value="Sweet Red Wine"> Sweet Red Wine</label>
-          <label class="option"><input type="checkbox" name="drink" value="Sangria"> Sangria</label>
-        </div>
-
-        <h4>Champagne &amp; Sparkling</h4>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="drink" value="Prosecco"> Prosecco</label>
-          <label class="option"><input type="checkbox" name="drink" value="Champagne"> Champagne</label>
-          <label class="option"><input type="checkbox" name="drink" value="Peach Bellini"> Peach Bellini</label>
-          <label class="option"><input type="checkbox" name="drink" value="Mimosa"> Mimosa</label>
-        </div>
-
-        <h4>Tequila Cocktails &amp; Spirits</h4>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="drink" value="Strawberry Margarita"> Strawberry Margarita</label>
-          <label class="option"><input type="checkbox" name="drink" value="Peach Margarita"> Peach Margarita</label>
-          <label class="option"><input type="checkbox" name="drink" value="Classic Margarita"> Classic Margarita</label>
-          <label class="option"><input type="checkbox" name="drink" value="Don Julio"> Don Julio</label>
-          <label class="option"><input type="checkbox" name="drink" value="Casamigos"> Casamigos</label>
-          <label class="option"><input type="checkbox" name="drink" value="1800 Tequila"> 1800 Tequila</label>
-        </div>
-
-        <h4>Vodka Cocktails &amp; Spirits</h4>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="drink" value="Lemon Drop Martini"> Lemon Drop Martini</label>
-          <label class="option"><input type="checkbox" name="drink" value="Espresso Martini"> Espresso Martini</label>
-          <label class="option"><input type="checkbox" name="drink" value="Cosmopolitan"> Cosmopolitan</label>
-          <label class="option"><input type="checkbox" name="drink" value="Sex on the Beach"> Sex on the Beach</label>
-          <label class="option"><input type="checkbox" name="drink" value="Ciroc"> Ciroc</label>
-          <label class="option"><input type="checkbox" name="drink" value="Pink Whitney"> Pink Whitney</label>
-        </div>
-
-        <h4>Whiskey &amp; Cognac</h4>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="drink" value="Crown Royal"> Crown Royal</label>
-          <label class="option"><input type="checkbox" name="drink" value="Hennessy"> Hennessy</label>
-          <label class="option"><input type="checkbox" name="drink" value="D'USSÉ"> D'USSÉ</label>
-          <label class="option"><input type="checkbox" name="drink" value="Amaretto Sour"> Amaretto Sour</label>
-        </div>
-
-        <h4>Rum &amp; Cream Liqueurs</h4>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="drink" value="Malibu"> Malibu</label>
-          <label class="option"><input type="checkbox" name="drink" value="Baileys"> Baileys</label>
-          <label class="option"><input type="checkbox" name="drink" value="Piña Colada"> Piña Colada</label>
-          <label class="option"><input type="checkbox" name="drink" value="Strawberry Daiquiri"> Strawberry Daiquiri</label>
-          <label class="option"><input type="checkbox" name="drink" value="Mojito"> Mojito</label>
-        </div>
-
-        <h4>Other Cocktails</h4>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="drink" value="Long Island Iced Tea"> Long Island Iced Tea</label>
-          <label class="option"><input type="checkbox" name="drink" value="Strawberry Hennessy"> Strawberry Hennessy</label>
-          <label class="option"><input type="checkbox" name="drink" value="Something New"> Something New</label>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <h3>Music 🎶</h3>
-        <p class="note">Pick at least three artists or sounds you enjoy.</p>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="music" value="Leon Thomas"> Leon Thomas</label>
-          <label class="option"><input type="checkbox" name="music" value="Wale"> Wale</label>
-          <label class="option"><input type="checkbox" name="music" value="Brent Faiyaz"> Brent Faiyaz</label>
-          <label class="option"><input type="checkbox" name="music" value="SZA"> SZA</label>
-          <label class="option"><input type="checkbox" name="music" value="Summer Walker"> Summer Walker</label>
-          <label class="option"><input type="checkbox" name="music" value="Mariah the Scientist"> Mariah the Scientist</label>
-          <label class="option"><input type="checkbox" name="music" value="Ari Lennox"> Ari Lennox</label>
-          <label class="option"><input type="checkbox" name="music" value="Jhené Aiko"> Jhené Aiko</label>
-          <label class="option"><input type="checkbox" name="music" value="H.E.R."> H.E.R.</label>
-          <label class="option"><input type="checkbox" name="music" value="Coco Jones"> Coco Jones</label>
-          <label class="option"><input type="checkbox" name="music" value="Kehlani"> Kehlani</label>
-          <label class="option"><input type="checkbox" name="music" value="Muni Long"> Muni Long</label>
-          <label class="option"><input type="checkbox" name="music" value="Giveon"> Giveon</label>
-          <label class="option"><input type="checkbox" name="music" value="Daniel Caesar"> Daniel Caesar</label>
-          <label class="option"><input type="checkbox" name="music" value="Bryson Tiller"> Bryson Tiller</label>
-          <label class="option"><input type="checkbox" name="music" value="PARTYNEXTDOOR"> PARTYNEXTDOOR</label>
-          <label class="option"><input type="checkbox" name="music" value="Lucky Daye"> Lucky Daye</label>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <h3>Where would you feel comfortable?</h3>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="environment" value="My house after, if you feel comfortable"> My house after, if you feel comfortable</label>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <h3>What would you like to do? 🎲</h3>
-        <p class="note">Choose at least three activities.</p>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="activity" value="UNO"> UNO</label>
-          <label class="option"><input type="checkbox" name="activity" value="Spades"> Spades</label>
-          <label class="option"><input type="checkbox" name="activity" value="Phase 10"> Phase 10</label>
-          <label class="option"><input type="checkbox" name="activity" value="Playing cards"> Playing cards</label>
-          <label class="option"><input type="checkbox" name="activity" value="Puzzles"> Puzzles</label>
-          <label class="option"><input type="checkbox" name="activity" value="Question cards"> Question cards</label>
-          <label class="option"><input type="checkbox" name="activity" value="Make a song together"> Make a song together</label>
-          <label class="option"><input type="checkbox" name="activity" value="Jenga"> Jenga</label>
-          <label class="option"><input type="checkbox" name="activity" value="Connect Four"> Connect Four</label>
-          <label class="option"><input type="checkbox" name="activity" value="Dominoes"> Dominoes</label>
-          <label class="option"><input type="checkbox" name="activity" value="Monopoly"> Monopoly</label>
-          <label class="option"><input type="checkbox" name="activity" value="UNO Flip"> UNO Flip</label>
-          <label class="option"><input type="checkbox" name="activity" value="Chess"> Chess</label>
-          <label class="option"><input type="checkbox" name="activity" value="Trivia"> Trivia</label>
-          <label class="option"><input type="checkbox" name="activity" value="Truth or Dare"> Truth or Dare</label>
-          <label class="option"><input type="checkbox" name="activity" value="Would You Rather"> Would You Rather</label>
-          <label class="option"><input type="checkbox" name="activity" value="21 Questions"> 21 Questions</label>
-          <label class="option"><input type="checkbox" name="activity" value="How Well Do You Know Me?"> How Well Do You Know Me?</label>
-          <label class="option"><input type="checkbox" name="activity" value="Late-night drive"> Late-night drive</label>
-          <label class="option"><input type="checkbox" name="activity" value="Stargazing"> Stargazing</label>
-          <label class="option"><input type="checkbox" name="activity" value="Paint together"> Paint together</label>
-          <label class="option"><input type="checkbox" name="activity" value="DIY spa night"> DIY spa night</label>
-        </div>
-      </div>
-
-      <p class="note">Pick at least three drinks, three music choices, and three activities to continue.</p>
-      <p class="status-message" id="pageThreeStatus"></p>
-      <button class="next-button hidden" id="pageThreeNext" onclick="finishQuiz()">Next 🤎</button>
-    </section>
-
-    <!-- PAGE 4 -->
-    <section class="page-content" id="pageFour">
-      <h1>BEFORE YOU LEAVE 🤎</h1>
-      <p class="subtitle">If we keep getting to know each other, here are some things we could enjoy together.</p>
-
-      <div class="section-card">
-        <h3>PLEASE SELECT EVERY OPTION ON THIS PAGE — EVEN IF WE DON'T DO ALL OF THEM — BEFORE YOU SUBMIT.</h3>
-        <div class="option-grid">
-          <label class="option"><input type="checkbox" name="together" value="Bible study"> Bible study</label>
-          <label class="option"><input type="checkbox" name="together" value="Two-person book club"> Two-person book club</label>
-          <label class="option"><input type="checkbox" name="together" value="Cook a new recipe"> Cook a new recipe</label>
-          <label class="option"><input type="checkbox" name="together" value="Paint night"> Paint night</label>
-          <label class="option"><input type="checkbox" name="together" value="Make a playlist"> Make a playlist</label>
-          <label class="option"><input type="checkbox" name="together" value="Sunrise or sunset date"> Sunrise or sunset date</label>
-          <label class="option"><input type="checkbox" name="together" value="Pottery class"> Pottery class</label>
-          <label class="option"><input type="checkbox" name="together" value="Thrift challenge"> Thrift challenge</label>
-          <label class="option"><input type="checkbox" name="together" value="Plan a dream trip"> Plan a dream trip</label>
-          <label class="option"><input type="checkbox" name="together" value="Dance class"> Dance class</label>
-          <label class="option"><input type="checkbox" name="together" value="Volunteer together"> Volunteer together</label>
-          <label class="option"><input type="checkbox" name="together" value="Visit a museum"> Visit a museum</label>
-          <label class="option"><input type="checkbox" name="together" value="No-phone date"> No-phone date</label>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <h3>Anything else you want us to try?</h3>
-        <textarea id="finalNotes" placeholder="Add any other ideas here..."></textarea>
-      </div>
-
-      <p class="status-message" id="pageFourStatus"></p>
-      <button class="submit-button hidden" id="finalSubmit" onclick="submitAllAnswers()">Submit 🤎</button>
-    </section>
-
-  </main>
 
   <script>
-    const pageIds = ["pageOne", "pageTwo", "pageThree", "pageFour"];
+
+    const messages = {
+      J: `<strong>Jesus</strong><br><br>
+      I pray that God watches over you, protects you, and gives you peace
+      through everything life brings your way. May He guide your decisions,
+      bless your goals, your family, and your future. I hope He keeps you
+      grounded, happy, and surrounded by people who are genuine and bring
+      positivity into your life. Amen.`,
+
+      U: `<strong>Understanding</strong><br><br>
+      I want to understand you beyond the surface. Your perspective, what
+      matters to you, and the experiences that have helped shape who you
+      are. I want to listen, learn, and appreciate the things that make
+      you uniquely you.`,
+
+      S: `<strong>Sincerity</strong><br><br>
+      I don't want to give you empty compliments or make promises just
+      to sound good. I believe in being genuine and meaning what you say.
+      If I tell you something, I want you to know it comes from a sincere
+      place.`,
+
+      T: `<strong>Time</strong><br><br>
+      Time is one of the most meaningful things we can give someone because
+      we can never get it back. I'd like the opportunity to make time for
+      you, listen to you, share conversations, and enjoy the simple moments.
+      I want to spend time with you and see what we could build.`,
+
+      I: `<strong>Inspiration</strong><br><br>
+      There's something special about having someone who inspires you to
+      become better. I'd love to support your dreams, celebrate your
+      accomplishments, and encourage you as you continue growing into
+      everything you're meant to be.`,
+
+      C: `<strong>Care</strong><br><br>
+      I believe care shows up in the little things: checking in, remembering
+      details, listening, and making sure someone feels appreciated. I want
+      my actions to show you respect, patience, and genuine care.`,
+
+      E: `<strong>Encouragement</strong><br><br>
+      I hope you keep pursuing your goals, even when things get difficult.
+      Keep growing, keep believing in yourself, and give yourself credit
+      for how far you've come. I genuinely hope I get to see you accomplish
+      the dreams you're working toward.`
+    };
+
+    const letters = document.querySelectorAll(".letter");
+    const messageBox = document.getElementById("messageBox");
+    const continueButton = document.getElementById("continueButton");
+
+    let selectedLetters = new Set();
+
+    function updatePreferencesNext() {
+      const form = document.getElementById("preferencesForm");
+      const requiredGroups = ["games", "outing", "movies", "flowers", "vibe", "dateActivity", "food", "romanticTouch"];
+
+      const ready = requiredGroups.every(group =>
+        form.querySelectorAll(`input[name="${group}"]:checked`).length > 0
+      );
+
+      document.getElementById("preferencesNext")
+        .classList.toggle("show", ready);
+    }
+
+    document.getElementById("preferencesForm")
+      .addEventListener("change", updatePreferencesNext);
+
+    function updatePageThreeNext() {
+      const groups = ["drink", "music", "activity"];
+
+      const ready = groups.every(group =>
+        document.querySelectorAll(`input[name="${group}"]:checked`).length >= 3
+      );
+
+      const next = document.getElementById("pageThreeNext");
+      next.style.display = ready ? "inline-block" : "none";
+    }
+
+    document.getElementById("quizForm")
+      .addEventListener("change", updatePageThreeNext);
+
+    letters.forEach(letter => {
+      letter.addEventListener("click", () => {
+        const key = letter.dataset.letter;
+
+        if (selectedLetters.has(key)) {
+          selectedLetters.delete(key);
+          letter.classList.remove("selected");
+          messageBox.classList.remove("show");
+          messageBox.innerHTML = "";
+        } else {
+          selectedLetters.add(key);
+          letter.classList.add("selected");
+
+          messageBox.classList.remove("show");
+          messageBox.innerHTML = messages[key];
+
+          void messageBox.offsetWidth;
+          messageBox.classList.add("show");
+        }
+
+        if (selectedLetters.size === 7) {
+          continueButton.classList.add("show");
+        } else {
+          continueButton.classList.remove("show");
+        }
+      });
+    });
+
 
     function showPage(pageNumber) {
-      pageIds.forEach((id, index) => {
-        document.getElementById(id).classList.toggle("active", index === pageNumber - 1);
-        const nav = document.getElementById("nav" + (index + 1));
-        nav.classList.toggle("active", index === pageNumber - 1);
+      const pageNames = ["One", "Two", "Three", "Four"];
+
+      pageNames.forEach((name, index) => {
+        const number = index + 1;
+
+        document.getElementById("page" + name).style.display =
+          number === pageNumber ? "block" : "none";
+
+        document.getElementById("navPage" + name).classList.toggle(
+          "active", number === pageNumber
+        );
       });
+
+      document.body.style.padding =
+        pageNumber >= 3 ? "0" : "30px 15px";
+
+      document.body.style.fontFamily =
+        pageNumber === 3 ? "Arial, Helvetica, sans-serif" : "Georgia, serif";
+
+      document.body.style.background = "#8b0000";
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function toggleLetter(button) {
-      button.classList.toggle("selected");
-      const selected = document.querySelectorAll(".letter-card.selected").length;
-      document.getElementById("pageOneNext").classList.toggle("hidden", selected !== 7);
-    }
 
-    function getCheckedValues(name) {
-      return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked'))
-        .map(input => input.value);
-    }
+    function savePreferences() {
+      const form = document.getElementById("preferencesForm");
+      const data = new FormData(form);
 
-    function updatePageTwoNext() {
-      const groups = ["dateType", "dateActivity", "food", "romantic", "vibe"];
-      const allHaveSelection = groups.every(group => getCheckedValues(group).length > 0);
-      document.getElementById("pageTwoNext").classList.toggle("hidden", !allHaveSelection);
-      document.getElementById("pageTwoStatus").textContent =
-        allHaveSelection ? "Looks good! You can continue 🤎" : "Choose at least one option in each section.";
-    }
+      const groups = ["games", "outing", "movies", "vibe", "dateActivity", "food", "romanticTouch"];
+      const answers = {};
 
-    document.querySelectorAll('#pageTwo input[type="checkbox"]').forEach(input => {
-      input.addEventListener("change", updatePageTwoNext);
-    });
+      groups.forEach(group => {
+        answers[group] = data.getAll(group);
+      });
 
-    function savePageTwoAndContinue() {
-      const preferences = {
-        dateType: getCheckedValues("dateType"),
-        dateActivity: getCheckedValues("dateActivity"),
-        food: getCheckedValues("food"),
-        romantic: getCheckedValues("romantic"),
-        vibe: getCheckedValues("vibe"),
-        notes: document.getElementById("pageTwoNotes").value
-      };
-      localStorage.setItem("justiceDatePreferences", JSON.stringify(preferences));
-      showPage(3);
-    }
+      answers.otherOuting = data.get("otherOuting") || "";
+      answers.dateActivity = data.getAll("dateActivity");
+      answers.food = data.getAll("food");
+      answers.romanticTouch = data.getAll("romanticTouch");
+      answers.flowers = data.get("flowers") || "";
+      answers.favoriteFlower = data.get("favoriteFlower") || "";
 
-    function updatePageThreeNext() {
-      const drinks = getCheckedValues("drink").length;
-      const music = getCheckedValues("music").length;
-      const activities = getCheckedValues("activity").length;
-      const ready = drinks >= 3 && music >= 3 && activities >= 3;
+      const complete =
+        groups.every(group => answers[group].length > 0) &&
+        !!answers.flowers;
 
-      document.getElementById("pageThreeNext").classList.toggle("hidden", !ready);
-      document.getElementById("pageThreeStatus").textContent = ready
-        ? "You have made your choices. Ready for the next page? 🤎"
-        : "Choose at least 3 drinks, 3 music options, and 3 activities.";
-    }
-
-    document.querySelectorAll('#pageThree input[type="checkbox"]').forEach(input => {
-      input.addEventListener("change", updatePageThreeNext);
-    });
-
-    function finishQuiz() {
-      if (getCheckedValues("drink").length < 3 ||
-          getCheckedValues("music").length < 3 ||
-          getCheckedValues("activity").length < 3) {
-        updatePageThreeNext();
+      if (!complete) {
+        document.getElementById("preferenceError").style.display = "block";
         return;
       }
 
-      const atmosphere = {
-        drinks: getCheckedValues("drink"),
-        music: getCheckedValues("music"),
-        environment: getCheckedValues("environment"),
-        activities: getCheckedValues("activity")
-      };
+      document.getElementById("preferenceError").style.display = "none";
 
-      localStorage.setItem("justiceAtmosphereChoices", JSON.stringify(atmosphere));
+      localStorage.setItem(
+        "justiceDatePreferences",
+        JSON.stringify(answers)
+      );
+
+      showPage(3);
+    }
+
+
+    function finishQuiz() {
+      const groups = ["drink", "music", "activity", "environment"];
+      const answers = {};
+      let complete = true;
+
+      groups.forEach(group => {
+        const selected = Array.from(
+          document.querySelectorAll(`input[name="${group}"]:checked`)
+        ).map(input => input.value);
+
+        answers[group] = selected;
+
+        if (group !== "environment" && selected.length < 3) {
+          complete = false;
+        }
+      });
+
+      const error = document.getElementById("quizError");
+
+      if (!complete) {
+        error.style.display = "block";
+        return;
+      }
+
+      error.style.display = "none";
+
+      localStorage.setItem(
+        "justiceAtmosphereChoices",
+        JSON.stringify(answers)
+      );
+
       showPage(4);
     }
 
-    function updateFinalSubmitButton() {
-      const allOptions = Array.from(document.querySelectorAll('#pageFour input[name="together"]'));
-      const allSelected = allOptions.length > 0 && allOptions.every(input => input.checked);
 
-      document.getElementById("finalSubmit").classList.toggle("hidden", !allSelected);
-      document.getElementById("pageFourStatus").textContent = allSelected
-        ? "You selected every option. You can submit now 🤎"
-        : "Please select every option above before submitting.";
+    function updateFinalSubmitButton() {
+      const allOptions = Array.from(
+        document.querySelectorAll('#pageFour input[name="together"]')
+      );
+
+      const allSelected =
+        allOptions.length > 0 &&
+        allOptions.every(input => input.checked);
+
+      const button = document.getElementById("finalSubmit");
+      button.style.display = allSelected ? "inline-block" : "none";
+      button.disabled = !allSelected;
     }
 
     document.querySelectorAll('#pageFour input[name="together"]').forEach(input => {
       input.addEventListener("change", updateFinalSubmitButton);
     });
 
-    function submitAllAnswers() {
-      const allOptions = Array.from(document.querySelectorAll('#pageFour input[name="together"]'));
-      if (!allOptions.length || !allOptions.every(input => input.checked)) {
+
+    async function submitAllAnswers() {
+      const button = document.getElementById("finalSubmit");
+      const status = document.getElementById("submitStatus");
+
+      const finalOptions = Array.from(
+        document.querySelectorAll('#pageFour input[name="together"]')
+      );
+
+      if (!finalOptions.length || !finalOptions.every(input => input.checked)) {
+        status.textContent =
+          "Please select every option on this page before submitting.";
+
         updateFinalSubmitButton();
         return;
       }
 
-      const pageTwo = {
-        dateType: getCheckedValues("dateType"),
-        dateActivity: getCheckedValues("dateActivity"),
-        food: getCheckedValues("food"),
-        romantic: getCheckedValues("romantic"),
-        vibe: getCheckedValues("vibe"),
-        notes: document.getElementById("pageTwoNotes").value
+      button.disabled = true;
+      button.textContent = "SENDING...";
+      status.textContent = "Sending your answers...";
+
+      const readSaved = key => {
+        try {
+          return JSON.parse(localStorage.getItem(key) || "{}");
+        } catch {
+          return {};
+        }
       };
 
-      const pageThree = {
-        drinks: getCheckedValues("drink"),
-        music: getCheckedValues("music"),
-        environment: getCheckedValues("environment"),
-        activities: getCheckedValues("activity")
+      const preferences = readSaved("justiceDatePreferences");
+      const atmosphere = readSaved("justiceAtmosphereChoices");
+
+      const allAnswers = {
+        "Page 1 — J.U.S.T.I.C.E. letters selected":
+          Array.from(selectedLetters).join(", ") || "None",
+
+        "Page 2 — Date preferences":
+          JSON.stringify(preferences, null, 2),
+
+        "Page 3 — Night preferences":
+          JSON.stringify(atmosphere, null, 2),
+
+        "Page 4 — Activities": JSON.stringify({
+          activities: Array.from(
+            document.querySelectorAll('input[name="together"]:checked')
+          ).map(input => input.value),
+
+          otherIdea: document.getElementById("otherTogether").value.trim()
+        }, null, 2)
       };
 
-      const pageFour = {
-        together: getCheckedValues("together"),
-        notes: document.getElementById("finalNotes").value
+      const payload = {
+        _subject: "Justice's answers to the date invitation",
+        _template: "table",
+        _captcha: "false",
+        ...allAnswers
       };
 
-      const formData = new FormData();
-      formData.append("_subject", "Justice's Date Preferences 🤎");
-      formData.append("Page 2 - Date Preferences", JSON.stringify(pageTwo, null, 2));
-      formData.append("Page 3 - Night Preferences", JSON.stringify(pageThree, null, 2));
-      formData.append("Page 4 - Before You Leave", JSON.stringify(pageFour, null, 2));
+      try {
+        const response = await fetch(
+          "https://formsubmit.co/ajax/jontrewalker515@gmail.com",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          }
+        );
 
-      const submitButton = document.getElementById("finalSubmit");
-      submitButton.disabled = true;
-      submitButton.textContent = "Sending...";
+        const result = await response.json();
 
-      fetch("https://formsubmit.co/ajax/jontrewalker515@gmail.com", {
-        method: "POST",
-        headers: { "Accept": "application/json" },
-        body: formData
-      })
-      .then(response => {
-        if (!response.ok) throw new Error("Submission failed");
-        return response.json();
-      })
-      .then(() => {
-        document.getElementById("pageFourStatus").textContent =
-          "Your answers have been sent. Thank you for sharing 🤎";
-        submitButton.textContent = "Submitted 🤎";
-      })
-      .catch(() => {
-        document.getElementById("pageFourStatus").textContent =
-          "Something went wrong sending your answers. Please try again.";
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit 🤎";
-      });
+        if (!response.ok || result.success === "false") {
+          throw new Error(result.message || "Submission failed");
+        }
+
+        status.textContent =
+          "Your answers have been submitted. Thank you 🤎";
+
+        button.textContent = "SUBMITTED ✓";
+
+      } catch (error) {
+        status.textContent =
+          "We couldn't send your answers right now. Please try again.";
+
+        button.disabled = false;
+        button.textContent = "SUBMIT →";
+      }
     }
 
-    updatePageTwoNext();
-    updatePageThreeNext();
-    updateFinalSubmitButton();
   </script>
+
 </body>
 </html>
