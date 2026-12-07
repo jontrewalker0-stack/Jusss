@@ -1648,10 +1648,16 @@
       status.textContent = "Sending your answers...";
 
       try {
+        // Send directly from this page. This is an AJAX request, not an HTML
+        // form submission, so it does not open another tab or navigate away.
         const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
+          headers: {
+            "Accept": "application/json"
+          },
           body: formData
         });
+
         const result = await response.json();
 
         if (response.ok && result.success) {
