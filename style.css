@@ -1,0 +1,27 @@
+
+.letter {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #9e4568;
+    border-radius: 50%;
+    background: #b85f83;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(100, 35, 65, 0.25);
+    transition: all 0.3s ease;
+}
+
+.letter:hover {
+    background: #923c60;
+    color: white;
+    transform: scale(1.15);
+}
+
+.letter.active {
+    background: #782d50;
+    color: white;
+    border-color: #782d50;
+    transform: scale(1.15);
+}

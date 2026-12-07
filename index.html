@@ -1,0 +1,1339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Justice 🤎</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      min-height: 100vh;
+      background: #8b0000;
+      color: #05090e;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+
+    button { font-family: Georgia, serif; }
+
+    .page {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .global-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      gap: 19px;
+      padding: 22px 25px;
+      color: #05090e;
+    }
+
+    .page-nav-icon {
+      border: 0;
+      padding: 3px;
+      background: transparent;
+      color: inherit;
+      font: 20px Arial, sans-serif;
+      cursor: pointer;
+      opacity: .65;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .page-nav-icon:hover {
+      opacity: 1;
+      transform: scale(1.12);
+    }
+
+    .page-nav-icon.active {
+      opacity: 1;
+      text-shadow: 0 0 8px currentColor;
+    }
+
+    /* PAGE ONE */
+
+    .name {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      margin: 30px 0;
+    }
+
+    .letter {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      border: 2px solid #000;
+      background: #8b0000;
+      color: #05090e;
+      font-size: 27px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: box-shadow .3s ease, transform .2s ease;
+    }
+
+    .letter:hover { transform: scale(1.06); }
+
+    .letter.selected {
+      background: #8b0000;
+      color: #05090e;
+      box-shadow: 0 0 12px 4px #000;
+    }
+
+    .message-box {
+      max-width: 550px;
+      margin: 25px auto;
+      padding: 10px 15px;
+      line-height: 1.7;
+      font-size: 17px;
+      display: none;
+      opacity: 0;
+    }
+
+    .message-box.show {
+      display: block;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .continue-button,
+    .date-button {
+      display: none;
+      margin: 30px auto;
+      padding: 13px 28px;
+      border: 2px solid #000;
+      border-radius: 8px;
+      background: #000;
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      transition: .3s ease;
+    }
+
+    .continue-button:hover,
+    .date-button:hover {
+      background: #3b291c;
+      transform: scale(1.04);
+    }
+
+    .continue-button.show,
+    .date-button.show {
+      display: block;
+    }
+
+    /* PAGE TWO */
+
+    #pageTwo {
+      display: none;
+      max-width: 850px;
+      min-height: 100vh;
+      padding: 100px 20px 50px;
+      background: #8b0000;
+      color: #05090e;
+      text-align: left;
+    }
+
+    .preferences-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .preferences-eyebrow {
+      font: 10px "Courier New", monospace;
+      letter-spacing: .2em;
+      opacity: .7;
+    }
+
+    .preferences-header h2 {
+      font-size: 27px;
+      font-weight: normal;
+      margin: 12px 0;
+    }
+
+    .preferences-header p {
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: .8;
+    }
+
+    .preference-section {
+      padding: 22px 0;
+      border-top: 1px solid rgba(0,0,0,.3);
+    }
+
+    .preference-section h3 {
+      font-size: 16px;
+      margin: 0 0 7px;
+      letter-spacing: .04em;
+    }
+
+    .preference-section > p {
+      font: 11px/1.6 "Courier New", monospace;
+      opacity: .75;
+      margin: 0 0 15px;
+    }
+
+    .choice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border: 1px solid rgba(0,0,0,.55);
+      background: transparent;
+      color: #05090e;
+      font: 11px "Courier New", monospace;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .choice:has(input:checked) {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .choice input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      margin: 0;
+      border: 1px solid #000;
+      border-radius: 2px;
+      background: #000;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .choice input[type="radio"] { border-radius: 50%; }
+
+    .choice input:checked::after {
+      content: "✓";
+      color: #fff;
+      font: bold 11px Arial, sans-serif;
+    }
+
+    .flower-question { margin-top: 15px; }
+
+    .flower-question input[type="text"],
+    .other-input {
+      width: 100%;
+      max-width: 350px;
+      padding: 11px;
+      margin-top: 12px;
+      border: 1px solid rgba(0,0,0,.5);
+      background: transparent;
+      color: #05090e;
+      font: 12px "Courier New", monospace;
+      outline: none;
+    }
+
+    .flower-question input::placeholder,
+    .other-input::placeholder {
+      color: rgba(0,0,0,.6);
+    }
+
+    .preference-actions { text-align: center; }
+
+    .preference-error {
+      display: none;
+      text-align: center;
+      font: 11px "Courier New", monospace;
+      margin-top: 15px;
+    }
+
+    /* PAGE THREE */
+
+    #pageThree {
+      display: none;
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: #8b0000;
+      color: #05090e;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .atmosphere-main {
+      width: min(100% - 48px, 950px);
+      margin: 0 auto;
+      padding: 108px 0 60px;
+    }
+
+    .atmosphere-heading { margin-bottom: 36px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: rgba(0,0,0,.66);
+      font: 9px/1.4 "Courier New", monospace;
+      letter-spacing: .19em;
+    }
+
+    .atmosphere-heading h2 {
+      margin: 0;
+      color: #05090e;
+      font: 500 22px/1.4 Arial, sans-serif;
+      letter-spacing: -.035em;
+    }
+
+    .atmosphere-intro {
+      margin: 8px 0 0;
+      color: rgba(0,0,0,.7);
+      font: 12px/1.6 "Courier New", monospace;
+    }
+
+    .atmosphere-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px;
+    }
+
+    .atmosphere-card { min-width: 0; }
+
+    .image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4.15;
+      overflow: hidden;
+      background: rgba(0,0,0,.18);
+      margin-bottom: 13px;
+    }
+
+    .image-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .atmosphere-card:hover .image-wrap img {
+      transform: scale(1.035);
+    }
+
+    .image-tag {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 5px 9px;
+      color: #fff;
+      background: rgba(0,0,0,.68);
+      border: 1px solid rgba(255,255,255,.18);
+      white-space: nowrap;
+      font: 8px "Courier New", monospace;
+      letter-spacing: .1em;
+    }
+
+    .atmosphere-card h3 {
+      margin: 0 0 5px;
+      color: #05090e;
+      font: bold 10px/1.3 Georgia, serif;
+    }
+
+    .card-description {
+      min-height: 15px;
+      margin: 0 0 10px;
+      color: rgba(0,0,0,.7);
+      font: 9px/1.45 "Courier New", monospace;
+    }
+
+    .card-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .atmosphere-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      color: #05090e;
+      cursor: pointer;
+      font: 9px/1.4 "Courier New", monospace;
+      letter-spacing: .035em;
+    }
+
+    .atmosphere-option input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      margin: 0;
+      border: 1px solid #000;
+      background: #000;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .atmosphere-option input:checked::after {
+      content: "✓";
+      color: #fff;
+      font: bold 10px Arial, sans-serif;
+    }
+
+    .atmosphere-option:has(input:checked) span {
+      color: #05090e;
+      font-weight: bold;
+    }
+
+    .activity-section {
+      grid-column: 1 / -1;
+      margin-top: 12px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(0,0,0,.3);
+    }
+
+    .activity-section h3 {
+      margin: 0 0 7px;
+      font: bold 12px Georgia, serif;
+      letter-spacing: .06em;
+    }
+
+    .activity-section > p {
+      margin: 0 0 17px;
+      color: rgba(0,0,0,.7);
+      font: 10px/1.6 "Courier New", monospace;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .activity-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 145px;
+      padding: 15px;
+      border: 1px solid rgba(0,0,0,.55);
+      background: rgba(255,255,255,.07);
+      color: #05090e;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.15);
+    }
+
+    .activity-card:has(input:checked) {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .activity-card input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      margin: 0 0 16px;
+      border: 1px solid #000;
+      background: #000;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .activity-card input:checked {
+      border-color: #fff;
+    }
+
+    .activity-card input:checked::after {
+      content: "✓";
+      color: #fff;
+      font: bold 11px Arial, sans-serif;
+    }
+
+    .activity-card:has(input:checked) input {
+      border-color: #fff;
+    }
+
+    .activity-card strong {
+      display: block;
+      font: bold 11px/1.4 Georgia, serif;
+    }
+
+    .activity-card small {
+      display: block;
+      margin-top: 6px;
+      font: 9px/1.5 "Courier New", monospace;
+      opacity: .8;
+    }
+
+    .quiz-error {
+      display: none;
+      margin: 24px 0 0;
+      color: #111;
+      font: 11px "Courier New", monospace;
+    }
+
+    .atmosphere-continue {
+      display: inline-block;
+      margin: 25px 0 0;
+      padding: 12px 21px;
+      border: 1px solid #05090e;
+      border-radius: 0;
+      background: #05090e;
+      color: #fff;
+      font: 10px "Courier New", monospace;
+      letter-spacing: .12em;
+      cursor: pointer;
+    }
+
+    /* PAGE FOUR */
+
+    #pageFour {
+      display: none;
+      width: 100%;
+      max-width: none;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: #8b0000;
+      color: #05090e;
+      text-align: left;
+      font-family: Georgia, serif;
+    }
+
+    .fourth-main {
+      width: min(100% - 48px, 900px);
+      margin: 0 auto;
+      padding: 108px 0 70px;
+    }
+
+    .fourth-section {
+      margin: 0 0 45px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: rgba(0,0,0,.65);
+      font: 9px "Courier New", monospace;
+      letter-spacing: .2em;
+    }
+
+    .fourth-section h3 {
+      margin: 0 0 9px;
+      font: normal 22px Georgia, serif;
+    }
+
+    .section-intro {
+      max-width: 620px;
+      margin: 0 0 20px;
+      color: rgba(0,0,0,.72);
+      font: 11px/1.8 "Courier New", monospace;
+    }
+
+    .unique-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .unique-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      min-height: 115px;
+      padding: 18px;
+      border: 1px solid rgba(0,0,0,.45);
+      background: rgba(255,255,255,.07);
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .unique-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.14);
+    }
+
+    .unique-card:has(input:checked) {
+      background: #000;
+      color: #fff;
+      border-color: #000;
+    }
+
+    .unique-card input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+      margin: 0;
+      border: 1px solid #000;
+      background: #000;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .unique-card:has(input:checked) input {
+      border-color: #fff;
+    }
+
+    .unique-card input:checked::after {
+      content: "✓";
+      color: #fff;
+      font: bold 11px Arial, sans-serif;
+    }
+
+    .unique-card strong {
+      display: block;
+      font: normal 14px/1.4 Georgia, serif;
+    }
+
+    .unique-card small {
+      display: block;
+      margin-top: 6px;
+      color: rgba(0,0,0,.7);
+      font: 10px/1.6 "Courier New", monospace;
+    }
+
+    .unique-card:has(input:checked) small {
+      color: rgba(255,255,255,.75);
+    }
+
+    .fourth-note {
+      margin-top: 40px;
+      padding: 25px 0;
+      border-top: 1px solid rgba(0,0,0,.3);
+    }
+
+    .fourth-note h3 {
+      margin: 0 0 8px;
+      font: normal 19px Georgia, serif;
+    }
+
+    .fourth-note p {
+      color: rgba(0,0,0,.7);
+      font: 11px/1.7 "Courier New", monospace;
+    }
+
+    .fourth-note input {
+      width: 100%;
+      max-width: 550px;
+      padding: 13px;
+      border: 1px solid rgba(0,0,0,.5);
+      background: transparent;
+      color: #05090e;
+      font: 11px "Courier New", monospace;
+      outline: none;
+    }
+
+    .fourth-note input::placeholder {
+      color: rgba(0,0,0,.55);
+    }
+
+    .faith-save {
+      margin-top: 22px;
+      padding: 13px 23px;
+      border: 1px solid #000;
+      background: #000;
+      color: #fff;
+      font: 10px "Courier New", monospace;
+      letter-spacing: .1em;
+      cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+      .atmosphere-main,
+      .fourth-main { padding-top: 100px; }
+
+      .atmosphere-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .image-wrap { aspect-ratio: 4 / 3; }
+
+      .atmosphere-card h3 { font-size: 12px; }
+
+      .card-description,
+      .atmosphere-option { font-size: 11px; }
+
+      .activity-section { grid-column: 1; }
+
+      .activity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .letter {
+        width: 58px;
+        height: 58px;
+      }
+
+      .global-nav {
+        padding: 18px 20px;
+        gap: 15px;
+      }
+
+      .preferences-header h2 { font-size: 23px; }
+
+      .unique-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="global-nav" aria-label="Page navigation">
+    <button type="button" class="page-nav-icon active"
+      id="navPageOne" title="Page one"
+      onclick="showPage(1)">◷</button>
+
+    <button type="button" class="page-nav-icon"
+      id="navPageTwo" title="Page two"
+      onclick="showPage(2)">✧</button>
+
+    <button type="button" class="page-nav-icon"
+      id="navPageThree" title="Page three"
+      onclick="showPage(3)">♡</button>
+
+    <button type="button" class="page-nav-icon"
+      id="navPageFour" title="Page four"
+      onclick="showPage(4)">✝</button>
+  </nav>
+
+
+  <!-- PAGE ONE -->
+
+  <div class="page" id="pageOne">
+
+    <div class="name">
+      <button class="letter" data-letter="J">J</button>
+      <button class="letter" data-letter="U">U</button>
+      <button class="letter" data-letter="S">S</button>
+      <button class="letter" data-letter="T">T</button>
+      <button class="letter" data-letter="I">I</button>
+      <button class="letter" data-letter="C">C</button>
+      <button class="letter" data-letter="E">E</button>
+    </div>
+
+    <div class="message-box" id="messageBox"></div>
+
+    <button class="continue-button" id="continueButton"
+      onclick="showPage(2)">
+      Next →
+    </button>
+
+  </div>
+
+
+  <!-- PAGE TWO -->
+
+  <div class="page" id="pageTwo">
+
+    <div class="preferences-header">
+      <p class="preferences-eyebrow">[ GETTING TO KNOW YOU ]</p>
+      <h2>Let's plan something you would enjoy. 🤎</h2>
+      <p>
+        I want to make sure the date feels like something you would
+        actually enjoy. Tell me a little about what you like.
+      </p>
+    </div>
+
+    <form id="preferencesForm">
+
+      <section class="preference-section">
+        <h3>01 — What games do you like?</h3>
+        <p>Pick anything you would have fun playing.</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="games" value="Arcade games">Arcade games</label>
+          <label class="choice"><input type="checkbox" name="games" value="Bowling">Bowling</label>
+          <label class="choice"><input type="checkbox" name="games" value="Racing games">Racing games</label>
+          <label class="choice"><input type="checkbox" name="games" value="Basketball games">Basketball</label>
+          <label class="choice"><input type="checkbox" name="games" value="Skee-Ball">Skee-Ball</label>
+          <label class="choice"><input type="checkbox" name="games" value="Pool">Pool</label>
+          <label class="choice"><input type="checkbox" name="games" value="Mini golf">Mini golf</label>
+          <label class="choice"><input type="checkbox" name="games" value="Not really into games">Not really into games</label>
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>02 — Where would you want to go?</h3>
+        <p>Which of these sounds like a good time?</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="outing" value="Dave & Buster's">Dave &amp; Buster's</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Main Event">Main Event</label>
+          <label class="choice"><input type="checkbox" name="outing" value="The movies">The movies</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Dinner">Dinner</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Something outdoors">Something outdoors</label>
+          <label class="choice"><input type="checkbox" name="outing" value="Surprise me">Surprise me</label>
+        </div>
+
+        <input class="other-input" type="text" name="otherOuting"
+          placeholder="Somewhere else you'd like to go?">
+      </section>
+
+      <section class="preference-section">
+        <h3>03 — What kind of movies do you like?</h3>
+        <p>Just in case we decide on a movie night.</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="movies" value="Romance">Romance</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Comedy">Comedy</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Horror">Horror</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Action">Action</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Thriller">Thriller</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Drama">Drama</label>
+          <label class="choice"><input type="checkbox" name="movies" value="Anything">A little bit of everything</label>
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>04 — Do you like flowers?</h3>
+        <p>Be honest. I want to know what makes you smile. 🌷</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="flowers" value="Yes, I love flowers">Yes, I love flowers</label>
+          <label class="choice"><input type="radio" name="flowers" value="I like them sometimes">Sometimes</label>
+          <label class="choice"><input type="radio" name="flowers" value="Not really">Not really</label>
+        </div>
+
+        <div class="flower-question">
+          <p>Do you have a favorite flower or color?</p>
+          <input type="text" name="favoriteFlower"
+            placeholder="Tell me your favorite...">
+        </div>
+      </section>
+
+      <section class="preference-section">
+        <h3>05 — What's your kind of date?</h3>
+        <p>What kind of energy are you feeling?</p>
+
+        <div class="choice-grid">
+          <label class="choice"><input type="checkbox" name="vibe" value="Fun and adventurous">Fun &amp; adventurous</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="Chill and relaxed">Chill &amp; relaxed</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="Romantic">Romantic</label>
+          <label class="choice"><input type="checkbox" name="vibe" value="A little bit of everything">A little bit of everything</label>
+        </div>
+      </section>
+
+      <div class="preference-actions">
+        <p class="preference-error" id="preferenceError">
+          Please choose at least one option so I can get an idea of what you like.
+        </p>
+
+        <button type="button" class="continue-button show"
+          onclick="savePreferences()">
+          Next →
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+
+  <!-- PAGE THREE -->
+
+  <div class="page" id="pageThree">
+
+    <main class="atmosphere-main">
+
+      <div class="atmosphere-heading">
+        <p class="eyebrow">[ THE NIGHT DOESN'T HAVE TO END ]</p>
+        <h2>If you're willing to keep the night going… 🤎</h2>
+        <p class="atmosphere-intro">
+          We can slow things down, have some fun, and enjoy a little more time together.
+          Here's what I had in mind.
+        </p>
+      </div>
+
+      <form id="quizForm" class="atmosphere-grid">
+
+        <section class="atmosphere-card">
+          <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=85&w=1000" alt="A beautifully prepared cocktail">
+            <span class="image-tag">[ DRINK SELECTION ]</span>
+          </div>
+
+          <h3>CURATED POURS</h3>
+          <p class="card-description">Select your choice for the night:</p>
+
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Mimosa"><span>[ MIMOSA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Crown Royal"><span>[ CROWN ROYAL ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Don Julio"><span>[ DON JULIO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Anything You Like"><span>[ ANYTHING YOU LIKE ]</span></label>
+          </div>
+        </section>
+
+        <section class="atmosphere-card">
+          <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=85&w=1000" alt="Live music instruments under warm stage lighting">
+            <span class="image-tag">[ SOUNDTRACK ]</span>
+          </div>
+
+          <h3>FEELINGS ON SILENT</h3>
+          <p class="card-description">A custom playlist blending late-night soul and R&amp;B:</p>
+
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Leon Thomas"><span>[ LEON THOMAS ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Wale"><span>[ WALE ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Brent Faiyaz"><span>[ BRENT FAIYAZ ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="SZA"><span>[ SZA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Summer Walker"><span>[ SUMMER WALKER ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Mariah the Scientist"><span>[ MARIAH THE SCIENTIST ]</span></label>
+          </div>
+        </section>
+
+        <section class="atmosphere-card">
+          <div class="image-wrap">
+            <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&q=85&w=1000" alt="An intimate restaurant with warm ambient lighting">
+            <span class="image-tag">[ ENVIRONMENT ]</span>
+          </div>
+
+          <h3>THE RESERVATION</h3>
+          <p class="card-description">Select your preference:</p>
+
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="environment" value="Sorry, my house"><span>[ SORRY, MY HOUSE ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="environment" value="The next day, maybe fishing"><span>[ THE NEXT DAY, MAYBE FISHING ]</span></label>
+          </div>
+        </section>
+
+        <section class="activity-section">
+          <h3>A LITTLE SOMETHING EXTRA</h3>
+          <p>
+            If we decide to keep hanging out, what would you be down to do together?
+          </p>
+
+          <div class="activity-grid">
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="UNO">
+              <div><strong>UNO</strong><small>A little friendly competition. No hard feelings… maybe.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Spades">
+              <div><strong>SPADES</strong><small>Team up and see who really knows how to play.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Phase 10">
+              <div><strong>PHASE 10</strong><small>A little strategy and a little competition.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Playing cards">
+              <div><strong>PLAYING CARDS</strong><small>Whatever card game comes to mind.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Puzzles">
+              <div><strong>PUZZLES</strong><small>Put something together and enjoy each other's company.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Question card game">
+              <div><strong>QUESTION CARDS</strong><small>Fun questions, deep questions, and getting to know each other.</small></div>
+            </label>
+
+            <label class="activity-card">
+              <input type="checkbox" name="activity" value="Make a song together">
+              <div><strong>MAKE A SONG</strong><small>Create something together, even if we can't sing.</small></div>
+            </label>
+
+          </div>
+        </section>
+
+      </form>
+
+      <p class="quiz-error" id="quizError">
+        Choose at least one option in each section to continue.
+      </p>
+
+      <button type="button" class="atmosphere-continue"
+        onclick="finishQuiz()">
+        [ SAVE MY PICKS ] →
+      </button>
+
+    </main>
+  </div>
+
+
+  <!-- PAGE FOUR: BEFORE YOU LEAVE -->
+
+  <div class="page" id="pageFour">
+
+    <main class="fourth-main">
+
+      <section class="fourth-section">
+        <p class="section-kicker">[ BEFORE YOU LEAVE ]</p>
+        <h3>Some things we can try to experience together before you leave.</h3>
+        <p class="section-intro">
+          I'd like us to make the most of our time together, try new things,
+          and create memories we can look back on. Pick anything that sounds
+          like something you'd enjoy doing with me.
+        </p>
+
+        <div class="unique-grid">
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Bible study">
+            <div>
+              <strong>BIBLE STUDY</strong>
+              <small>Spend time understanding God's word, sharing our thoughts, and growing in faith together.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Two-person book club">
+            <div>
+              <strong>TWO-PERSON BOOK CLUB</strong>
+              <small>Choose a book, read it together at our own pace, and talk about what we learn along the way.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Cook a new recipe">
+            <div>
+              <strong>COOK A NEW RECIPE</strong>
+              <small>Pick something neither of us has made and figure it out together.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Paint and sip at home">
+            <div>
+              <strong>PAINT NIGHT AT HOME</strong>
+              <small>Put on some music, grab canvases, and see what we create.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Build a couples playlist">
+            <div>
+              <strong>MAKE OUR OWN PLAYLIST</strong>
+              <small>Choose songs that remind us of each other or moments we share.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Sunrise or sunset date">
+            <div>
+              <strong>SUNRISE OR SUNSET DATE</strong>
+              <small>Find a beautiful spot, bring something to eat, and enjoy the view.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Try a pottery class">
+            <div>
+              <strong>TRY A POTTERY CLASS</strong>
+              <small>Make something with our hands and laugh at how it turns out.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Thrift store challenge">
+            <div>
+              <strong>THRIFT STORE CHALLENGE</strong>
+              <small>Give each other a small budget and find something fun.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Plan a dream vacation">
+            <div>
+              <strong>PLAN A DREAM TRIP</strong>
+              <small>Choose a place we'd love to visit and plan our imaginary getaway.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Try a dance class">
+            <div>
+              <strong>TAKE A DANCE CLASS</strong>
+              <small>Learn a new dance together, even if we have two left feet.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Volunteer together">
+            <div>
+              <strong>GIVE BACK TOGETHER</strong>
+              <small>Volunteer somewhere and spend time doing something meaningful.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Visit a museum">
+            <div>
+              <strong>VISIT A MUSEUM</strong>
+              <small>Explore something new and share what catches our attention.</small>
+            </div>
+          </label>
+
+          <label class="unique-card">
+            <input type="checkbox" name="together" value="Have a no-phone date">
+            <div>
+              <strong>NO-PHONE DATE</strong>
+              <small>Put our phones away and give each other our full attention.</small>
+            </div>
+          </label>
+
+        </div>
+      </section>
+
+      <section class="fourth-note">
+        <h3>And what would you want to do?</h3>
+        <p>
+          I don't want this to only be about my ideas. Tell me something
+          you've always wanted to try or something you'd like us to do.
+        </p>
+        <input
+          type="text"
+          id="otherTogether"
+          placeholder="Your idea goes here..."
+        >
+      </section>
+
+      <button class="faith-save" type="button" onclick="saveFaithChoices()">
+        SAVE OUR IDEAS →
+      </button>
+
+    </main>
+  </div>
+
+
+  <script>
+
+    const messages = {
+      J: `<strong>Jesus</strong><br><br>
+      I pray that God watches over you, protects you, and gives you peace
+      through everything life brings your way. May He guide your decisions,
+      bless your goals, your family, and your future. I hope He keeps you
+      grounded, happy, and surrounded by people who are genuine and bring
+      positivity into your life. Amen.`,
+
+      U: `<strong>Understanding</strong><br><br>
+      I want to understand you beyond the surface. Your perspective, what
+      matters to you, and the experiences that have helped shape who you
+      are. I want to listen, learn, and appreciate the things that make
+      you uniquely you.`,
+
+      S: `<strong>Sincerity</strong><br><br>
+      I don't want to give you empty compliments or make promises just
+      to sound good. I believe in being genuine and meaning what you say.
+      If I tell you something, I want you to know it comes from a sincere
+      place.`,
+
+      T: `<strong>Time</strong><br><br>
+      Time is one of the most meaningful things we can give someone because
+      we can never get it back. I'd like the opportunity to make time for
+      you, listen to you, share conversations, and enjoy the simple moments.
+      I want to spend time with you and see what we could build.`,
+
+      I: `<strong>Inspiration</strong><br><br>
+      There's something special about having someone who inspires you to
+      become better. I'd love to support your dreams, celebrate your
+      accomplishments, and encourage you as you continue growing into
+      everything you're meant to be.`,
+
+      C: `<strong>Care</strong><br><br>
+      I believe care shows up in the little things: checking in, remembering
+      details, listening, and making sure someone feels appreciated. I want
+      my actions to show you respect, patience, and genuine care.`,
+
+      E: `<strong>Encouragement</strong><br><br>
+      I hope you keep pursuing your goals, even when things get difficult.
+      Keep growing, keep believing in yourself, and give yourself credit
+      for how far you've come. I genuinely hope I get to see you accomplish
+      the dreams you're working toward.`
+    };
+
+    const letters = document.querySelectorAll(".letter");
+    const messageBox = document.getElementById("messageBox");
+    const continueButton = document.getElementById("continueButton");
+
+    let selectedLetters = new Set();
+
+    letters.forEach(letter => {
+      letter.addEventListener("click", () => {
+        const key = letter.dataset.letter;
+
+        if (selectedLetters.has(key)) {
+          selectedLetters.delete(key);
+          letter.classList.remove("selected");
+          messageBox.classList.remove("show");
+          messageBox.innerHTML = "";
+        } else {
+          selectedLetters.add(key);
+          letter.classList.add("selected");
+
+          messageBox.classList.remove("show");
+          messageBox.innerHTML = messages[key];
+
+          void messageBox.offsetWidth;
+          messageBox.classList.add("show");
+        }
+
+        if (selectedLetters.size === 7) {
+          continueButton.classList.add("show");
+        } else {
+          continueButton.classList.remove("show");
+        }
+      });
+    });
+
+
+    function showPage(pageNumber) {
+      const pageNames = ["One", "Two", "Three", "Four"];
+
+      pageNames.forEach((name, index) => {
+        const number = index + 1;
+        document.getElementById("page" + name).style.display =
+          number === pageNumber ? "block" : "none";
+
+        document.getElementById("navPage" + name).classList.toggle(
+          "active", number === pageNumber
+        );
+      });
+
+      document.body.style.padding =
+        pageNumber >= 3 ? "0" : "30px 15px";
+
+      document.body.style.fontFamily =
+        pageNumber === 3 ? "Arial, Helvetica, sans-serif" : "Georgia, serif";
+
+      document.body.style.background = "#8b0000";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+
+    function savePreferences() {
+      const form = document.getElementById("preferencesForm");
+      const data = new FormData(form);
+
+      const groups = ["games", "outing", "movies", "vibe"];
+      const answers = {};
+
+      groups.forEach(group => {
+        answers[group] = data.getAll(group);
+      });
+
+      answers.otherOuting = data.get("otherOuting") || "";
+      answers.flowers = data.get("flowers") || "";
+      answers.favoriteFlower = data.get("favoriteFlower") || "";
+
+      const hasAnswer = groups.some(group => answers[group].length > 0)
+        || answers.flowers
+        || answers.favoriteFlower
+        || answers.otherOuting;
+
+      if (!hasAnswer) {
+        document.getElementById("preferenceError").style.display = "block";
+        return;
+      }
+
+      document.getElementById("preferenceError").style.display = "none";
+
+      localStorage.setItem(
+        "justiceDatePreferences",
+        JSON.stringify(answers)
+      );
+
+      showPage(3);
+    }
+
+
+    function finishQuiz() {
+      const groups = ["drink", "music", "environment", "activity"];
+      const answers = {};
+      let complete = true;
+
+      groups.forEach(group => {
+        const selected = Array.from(
+          document.querySelectorAll(`input[name="${group}"]:checked`)
+        ).map(input => input.value);
+
+        answers[group] = selected;
+
+        if (selected.length === 0) {
+          complete = false;
+        }
+      });
+
+      const error = document.getElementById("quizError");
+
+      if (!complete) {
+        error.style.display = "block";
+        return;
+      }
+
+      error.style.display = "none";
+
+      localStorage.setItem(
+        "justiceAtmosphereChoices",
+        JSON.stringify(answers)
+      );
+
+      alert("Your choices have been saved 🤎");
+    }
+
+
+    function saveFaithChoices() {
+      const activities = Array.from(
+        document.querySelectorAll('input[name="together"]:checked')
+      ).map(input => input.value);
+
+      const answers = {
+        activities: activities,
+        other: document.getElementById("otherTogether").value.trim()
+      };
+
+      localStorage.setItem(
+        "justiceFaithIdeas",
+        JSON.stringify(answers)
+      );
+
+      alert("Your ideas have been saved 🤎");
+    }
+
+  </script>
+
+</body>
+</html>
