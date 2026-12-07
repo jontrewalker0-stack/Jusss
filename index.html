@@ -254,6 +254,15 @@
       color: rgba(0,0,0,.6);
     }
 
+    .selection-reminder {
+      margin: 0 0 22px;
+      padding: 12px 15px;
+      border: 1px solid rgba(0,0,0,.4);
+      color: #05090e;
+      font: 11px/1.6 "Courier New", monospace;
+      text-align: center;
+    }
+
     .preference-actions { text-align: center; }
 
     .preference-error {
@@ -405,6 +414,14 @@
       font-weight: bold;
     }
 
+    .drink-subcategory {
+      margin: 17px 0 7px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(0,0,0,.35);
+      font: bold 9px "Courier New", monospace;
+      letter-spacing: .12em;
+    }
+
     .activity-section {
       grid-column: 1 / -1;
       margin-top: 12px;
@@ -466,10 +483,6 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-    }
-
-    .activity-card input:checked {
-      border-color: #fff;
     }
 
     .activity-card input:checked::after {
@@ -762,13 +775,16 @@
   <div class="page" id="pageTwo">
 
     <div class="preferences-header">
-      <p class="preferences-eyebrow">[ GETTING TO KNOW YOU ]</p>
-      <h2>Let's plan something you would enjoy. 🤎</h2>
+      <p class="preferences-eyebrow">[ THE BEGINNING OF OUR DAY / NIGHT ]</p>
+      <h2>To start the day / night off… 🤎</h2>
       <p>
-        I want to make sure the date feels like something you would
-        actually enjoy. Tell me a little about what you like.
+        Before we get to anything else, I want to start by doing something
+        you would actually enjoy. Tell me a little about what you like
+        so we can make the day or night something worth looking forward to.
       </p>
     </div>
+
+    <p class="selection-reminder">PLEASE SELECT AT LEAST ONE OPTION IN EACH SECTION — EVEN IF WE DON'T AGREE ON EVERYTHING — TO MOVE FORWARD.</p>
 
     <form id="preferencesForm">
 
@@ -854,8 +870,8 @@
           Please choose at least one option so I can get an idea of what you like.
         </p>
 
-        <button type="button" class="continue-button show"
-          onclick="savePreferences()">
+        <button type="button" class="continue-button"
+          id="preferencesNext" onclick="savePreferences()">
           Next →
         </button>
       </div>
@@ -879,28 +895,89 @@
         </p>
       </div>
 
+      <p class="selection-reminder">PLEASE SELECT AT LEAST 3 OPTIONS IN EACH CATEGORY, EXCEPT RESERVATION.</p>
+
       <form id="quizForm" class="atmosphere-grid">
+
+        <!-- DRINKS -->
 
         <section class="atmosphere-card">
           <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=85&w=1000" alt="A beautifully prepared cocktail">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=85&w=1000" alt="Cocktails">
             <span class="image-tag">[ DRINK SELECTION ]</span>
           </div>
 
           <h3>CURATED POURS</h3>
-          <p class="card-description">Select your choice for the night:</p>
+          <p class="card-description">Choose the drinks you'd enjoy or be open to trying.</p>
 
+          <div class="drink-subcategory">01 — WINE & ROSÉ</div>
           <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Moscato"><span>[ MOSCATO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Barefoot Moscato"><span>[ BAREFOOT MOSCATO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Stella Rosa"><span>[ STELLA ROSA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Rosé"><span>[ ROSÉ ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Sweet Red Wine"><span>[ SWEET RED WINE ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Sangria"><span>[ SANGRIA ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">02 — CHAMPAGNE & SPARKLING</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Prosecco"><span>[ PROSECCO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Champagne"><span>[ CHAMPAGNE ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Peach Bellini"><span>[ PEACH BELLINI ]</span></label>
             <label class="atmosphere-option"><input type="checkbox" name="drink" value="Mimosa"><span>[ MIMOSA ]</span></label>
-            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Crown Royal"><span>[ CROWN ROYAL ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">03 — TEQUILA COCKTAILS</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Strawberry Margarita"><span>[ STRAWBERRY MARGARITA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Peach Margarita"><span>[ PEACH MARGARITA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Classic Margarita"><span>[ CLASSIC MARGARITA ]</span></label>
             <label class="atmosphere-option"><input type="checkbox" name="drink" value="Don Julio"><span>[ DON JULIO ]</span></label>
-            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Anything You Like"><span>[ ANYTHING YOU LIKE ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Casamigos"><span>[ CASAMIGOS ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="1800 Tequila"><span>[ 1800 TEQUILA ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">04 — VODKA COCKTAILS & SPIRITS</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Lemon Drop Martini"><span>[ LEMON DROP MARTINI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Espresso Martini"><span>[ ESPRESSO MARTINI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Cosmopolitan"><span>[ COSMOPOLITAN ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Sex on the Beach"><span>[ SEX ON THE BEACH ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Ciroc"><span>[ CIROC ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Pink Whitney"><span>[ PINK WHITNEY ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">05 — WHISKEY & COGNAC</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Crown Royal"><span>[ CROWN ROYAL ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Hennessy"><span>[ HENNESSY ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="DUSSE"><span>[ D'USSÉ ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Amaretto Sour"><span>[ AMARETTO SOUR ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">06 — RUM & CREAM LIQUEURS</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Malibu"><span>[ MALIBU ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Baileys"><span>[ BAILEYS ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Pina Colada"><span>[ PIÑA COLADA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Strawberry Daiquiri"><span>[ STRAWBERRY DAIQUIRI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Mojito"><span>[ MOJITO ]</span></label>
+          </div>
+
+          <div class="drink-subcategory">07 — OTHER COCKTAILS</div>
+          <div class="card-options">
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Long Island Iced Tea"><span>[ LONG ISLAND ICED TEA ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Strawberry Hennessy"><span>[ STRAWBERRY HENNESSY ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="drink" value="Any drink you want to try"><span>[ SOMETHING NEW ]</span></label>
           </div>
         </section>
 
+        <!-- MUSIC -->
+
         <section class="atmosphere-card">
           <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=85&w=1000" alt="Live music instruments under warm stage lighting">
+            <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&q=85&w=1000" alt="Music instruments">
             <span class="image-tag">[ SOUNDTRACK ]</span>
           </div>
 
@@ -914,12 +991,25 @@
             <label class="atmosphere-option"><input type="checkbox" name="music" value="SZA"><span>[ SZA ]</span></label>
             <label class="atmosphere-option"><input type="checkbox" name="music" value="Summer Walker"><span>[ SUMMER WALKER ]</span></label>
             <label class="atmosphere-option"><input type="checkbox" name="music" value="Mariah the Scientist"><span>[ MARIAH THE SCIENTIST ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Ari Lennox"><span>[ ARI LENNOX ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Jhené Aiko"><span>[ JHENÉ AIKO ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="H.E.R."><span>[ H.E.R. ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Coco Jones"><span>[ COCO JONES ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Kehlani"><span>[ KEHLANI ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Muni Long"><span>[ MUNI LONG ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Giveon"><span>[ GIVEON ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Daniel Caesar"><span>[ DANIEL CAESAR ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Bryson Tiller"><span>[ BRYSON TILLER ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="PARTYNEXTDOOR"><span>[ PARTYNEXTDOOR ]</span></label>
+            <label class="atmosphere-option"><input type="checkbox" name="music" value="Lucky Daye"><span>[ LUCKY DAYE ]</span></label>
           </div>
         </section>
 
+        <!-- RESERVATION -->
+
         <section class="atmosphere-card">
           <div class="image-wrap">
-            <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&q=85&w=1000" alt="An intimate restaurant with warm ambient lighting">
+            <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&q=85&w=1000" alt="Warm restaurant lighting">
             <span class="image-tag">[ ENVIRONMENT ]</span>
           </div>
 
@@ -927,10 +1017,15 @@
           <p class="card-description">Select your preference:</p>
 
           <div class="card-options">
-            <label class="atmosphere-option"><input type="checkbox" name="environment" value="Sorry, my house"><span>[ SORRY, MY HOUSE ]</span></label>
-            <label class="atmosphere-option"><input type="checkbox" name="environment" value="The next day, maybe fishing"><span>[ THE NEXT DAY, MAYBE FISHING ]</span></label>
+            <label class="atmosphere-option">
+              <input type="checkbox" name="environment"
+                value="My house after, if you feel comfortable">
+              <span>[ MY HOUSE AFTER, IF YOU FEEL COMFORTABLE ]</span>
+            </label>
           </div>
         </section>
+
+        <!-- ACTIVITIES -->
 
         <section class="activity-section">
           <h3>A LITTLE SOMETHING EXTRA</h3>
@@ -981,25 +1076,26 @@
       </form>
 
       <p class="quiz-error" id="quizError">
-        Choose at least one option in each section to continue.
+        Please select at least 3 options in Drinks, Music, and Activities to continue. Reservation is optional.
       </p>
 
-      <button type="button" class="atmosphere-continue"
-        onclick="finishQuiz()">
-        [ SAVE MY PICKS ] →
+      <button type="button" class="atmosphere-continue" id="pageThreeNext"
+        style="display:none" onclick="finishQuiz()">
+        [ NEXT ] →
       </button>
 
     </main>
   </div>
 
 
-  <!-- PAGE FOUR: BEFORE YOU LEAVE -->
+  <!-- PAGE FOUR -->
 
   <div class="page" id="pageFour">
 
     <main class="fourth-main">
 
       <section class="fourth-section">
+        <p class="selection-reminder">PLEASE SELECT EVERY OPTION ON THIS PAGE — EVEN IF WE DON'T DO ALL OF THEM — BEFORE YOU SUBMIT.</p>
         <p class="section-kicker">[ BEFORE YOU LEAVE ]</p>
         <h3>Some things we can try to experience together before you leave.</h3>
         <p class="section-intro">
@@ -1130,9 +1226,13 @@
         >
       </section>
 
-      <button class="faith-save" type="button" onclick="saveFaithChoices()">
-        SAVE OUR IDEAS →
+      <button class="faith-save" type="button" id="finalSubmit"
+        onclick="submitAllAnswers()" disabled style="display:none">
+        SUBMIT →
       </button>
+
+      <p id="submitStatus" role="status"
+        style="font:11px/1.6 'Courier New',monospace;margin-top:14px;"></p>
 
     </main>
   </div>
@@ -1190,6 +1290,35 @@
 
     let selectedLetters = new Set();
 
+    function updatePreferencesNext() {
+      const form = document.getElementById("preferencesForm");
+      const requiredGroups = ["games", "outing", "movies", "flowers", "vibe"];
+
+      const ready = requiredGroups.every(group =>
+        form.querySelectorAll(`input[name="${group}"]:checked`).length > 0
+      );
+
+      document.getElementById("preferencesNext")
+        .classList.toggle("show", ready);
+    }
+
+    document.getElementById("preferencesForm")
+      .addEventListener("change", updatePreferencesNext);
+
+    function updatePageThreeNext() {
+      const groups = ["drink", "music", "activity"];
+
+      const ready = groups.every(group =>
+        document.querySelectorAll(`input[name="${group}"]:checked`).length >= 3
+      );
+
+      const next = document.getElementById("pageThreeNext");
+      next.style.display = ready ? "inline-block" : "none";
+    }
+
+    document.getElementById("quizForm")
+      .addEventListener("change", updatePageThreeNext);
+
     letters.forEach(letter => {
       letter.addEventListener("click", () => {
         const key = letter.dataset.letter;
@@ -1224,6 +1353,7 @@
 
       pageNames.forEach((name, index) => {
         const number = index + 1;
+
         document.getElementById("page" + name).style.display =
           number === pageNumber ? "block" : "none";
 
@@ -1259,12 +1389,11 @@
       answers.flowers = data.get("flowers") || "";
       answers.favoriteFlower = data.get("favoriteFlower") || "";
 
-      const hasAnswer = groups.some(group => answers[group].length > 0)
-        || answers.flowers
-        || answers.favoriteFlower
-        || answers.otherOuting;
+      const complete =
+        groups.every(group => answers[group].length > 0) &&
+        !!answers.flowers;
 
-      if (!hasAnswer) {
+      if (!complete) {
         document.getElementById("preferenceError").style.display = "block";
         return;
       }
@@ -1281,7 +1410,7 @@
 
 
     function finishQuiz() {
-      const groups = ["drink", "music", "environment", "activity"];
+      const groups = ["drink", "music", "activity", "environment"];
       const answers = {};
       let complete = true;
 
@@ -1292,7 +1421,7 @@
 
         answers[group] = selected;
 
-        if (selected.length === 0) {
+        if (group !== "environment" && selected.length < 3) {
           complete = false;
         }
       });
@@ -1311,26 +1440,117 @@
         JSON.stringify(answers)
       );
 
-      alert("Your choices have been saved 🤎");
+      showPage(4);
     }
 
 
-    function saveFaithChoices() {
-      const activities = Array.from(
-        document.querySelectorAll('input[name="together"]:checked')
-      ).map(input => input.value);
-
-      const answers = {
-        activities: activities,
-        other: document.getElementById("otherTogether").value.trim()
-      };
-
-      localStorage.setItem(
-        "justiceFaithIdeas",
-        JSON.stringify(answers)
+    function updateFinalSubmitButton() {
+      const allOptions = Array.from(
+        document.querySelectorAll('#pageFour input[name="together"]')
       );
 
-      alert("Your ideas have been saved 🤎");
+      const allSelected =
+        allOptions.length > 0 &&
+        allOptions.every(input => input.checked);
+
+      const button = document.getElementById("finalSubmit");
+      button.style.display = allSelected ? "inline-block" : "none";
+      button.disabled = !allSelected;
+    }
+
+    document.querySelectorAll('#pageFour input[name="together"]').forEach(input => {
+      input.addEventListener("change", updateFinalSubmitButton);
+    });
+
+
+    async function submitAllAnswers() {
+      const button = document.getElementById("finalSubmit");
+      const status = document.getElementById("submitStatus");
+
+      const finalOptions = Array.from(
+        document.querySelectorAll('#pageFour input[name="together"]')
+      );
+
+      if (!finalOptions.length || !finalOptions.every(input => input.checked)) {
+        status.textContent =
+          "Please select every option on this page before submitting.";
+
+        updateFinalSubmitButton();
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "SENDING...";
+      status.textContent = "Sending your answers...";
+
+      const readSaved = key => {
+        try {
+          return JSON.parse(localStorage.getItem(key) || "{}");
+        } catch {
+          return {};
+        }
+      };
+
+      const preferences = readSaved("justiceDatePreferences");
+      const atmosphere = readSaved("justiceAtmosphereChoices");
+
+      const allAnswers = {
+        "Page 1 — J.U.S.T.I.C.E. letters selected":
+          Array.from(selectedLetters).join(", ") || "None",
+
+        "Page 2 — Date preferences":
+          JSON.stringify(preferences, null, 2),
+
+        "Page 3 — Night preferences":
+          JSON.stringify(atmosphere, null, 2),
+
+        "Page 4 — Activities": JSON.stringify({
+          activities: Array.from(
+            document.querySelectorAll('input[name="together"]:checked')
+          ).map(input => input.value),
+
+          otherIdea: document.getElementById("otherTogether").value.trim()
+        }, null, 2)
+      };
+
+      const payload = {
+        _subject: "Justice's answers to the date invitation",
+        _template: "table",
+        _captcha: "false",
+        ...allAnswers
+      };
+
+      try {
+        const response = await fetch(
+          "https://formsubmit.co/ajax/jontrewalker515@gmail.com",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || result.success === "false") {
+          throw new Error(result.message || "Submission failed");
+        }
+
+        status.textContent =
+          "Your answers have been submitted. Thank you 🤎";
+
+        button.textContent = "SUBMITTED ✓";
+
+      } catch (error) {
+        status.textContent =
+          "We couldn't send your answers right now. Please try again.";
+
+        button.disabled = false;
+        button.textContent = "SUBMIT →";
+      }
     }
 
   </script>
