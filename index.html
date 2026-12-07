@@ -1624,12 +1624,13 @@
         }, null, 2)
       };
 
-      // Use a regular HTML form submission instead of fetch/AJAX.
-      // This avoids browser CORS/AJAX issues with FormSubmit.
+      // Submit with a normal browser POST. This avoids AJAX/CORS failures.
+      // FormSubmit may ask the inbox owner to activate the address on first use.
       const emailForm = document.createElement("form");
       emailForm.method = "POST";
-      emailForm.action = "https://formsubmit.co/jontrewalker515@gmail.com";
+      emailForm.action = "https://formsubmit.co/jontrewalker1@gmail.com";
       emailForm.target = "_blank";
+      emailForm.acceptCharset = "UTF-8";
 
       const fields = {
         _subject: "Justice's answers to the date invitation",
@@ -1648,14 +1649,16 @@
 
       document.body.appendChild(emailForm);
       button.disabled = true;
-      button.textContent = "OPENING...";
+      button.textContent = "SENDING...";
       status.textContent =
-        "Your answers are being sent to the email form in a new tab. Follow any confirmation instructions there.";
+        "Opening the secure submission page in a new tab. If this is the first submission, FormSubmit may ask you to confirm the email address.";
 
       emailForm.submit();
       emailForm.remove();
 
-      button.textContent = "SUBMITTED ✓";
+      // Do not claim delivery here: the email provider confirms the result.
+      button.disabled = false;
+      button.textContent = "SUBMIT AGAIN →";
     }
 
   </script>
