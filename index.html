@@ -1661,11 +1661,17 @@
         const result = await response.json();
 
         if (response.ok && result.success) {
-          status.textContent = "Your answers were sent successfully! ✓";
-          button.textContent = "SENT ✓";
-          button.disabled = true;
+          status.textContent = "Your answers were sent successfully! ✓ You can submit again whenever you're ready.";
+          button.textContent = "SUBMIT AGAIN →";
+          // Keep the button available so a later set of answers can be sent
+          // without making the visitor reload the page.
+          button.disabled = false;
         } else {
-          throw new Error(result.message || result.body?.message || "The email service could not accept the submission.");
+          const message = result.message || result.body?.message || "The email service could not accept the submission.";
+          if (response.status === 429) {
+            throw new Error("Too many submissions in a short time. Web3Forms temporarily limits repeated requests from the same internet connection. Please wait up to one hour before trying again.");
+          }
+          throw new Error(message);
         }
       } catch (error) {
         status.textContent = "We couldn't send your answers: " + error.message;
